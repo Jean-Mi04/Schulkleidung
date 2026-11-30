@@ -118,6 +118,13 @@ table.res td.r,table.res th.r{text-align:right;white-space:nowrap}
 .big{font-size:40px;font-weight:800;color:var(--blau)}
 .note{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blau);color:#fff;font-size:30px;font-weight:800}
 .me{background:var(--gelb-hell);font-weight:700}
+/* Spiel */
+.gwrap{position:relative;max-width:720px;margin:10px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.15);touch-action:manipulation}
+#gc{display:block;width:100%;height:auto;cursor:pointer}
+.glanes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:720px;margin:8px auto 0}
+.glanes button{border:none;border-radius:10px;padding:12px 4px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;letter-spacing:.5px}
+.glanes .gl-N{background:var(--n)} .glanes .gl-A{background:var(--a)} .glanes .gl-V{background:var(--v)}
+.glanes button:active{transform:scale(.97)}
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(20,25,40,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .box{background:#fff;border-radius:14px;padding:22px;width:min(440px,92vw);max-height:90vh;overflow:auto}
@@ -279,6 +286,7 @@ const A11F_START = ['Ich finde Schuluniformen ','Ein Vorteil ist, dass ','Ein Na
 const LANGS = [['de','Deutsch'],['en','English'],['ar','العربية'],['ru','Русский']];
 const I18N = {
 de:{
+ gameTitle:'Bonus-Spiel: Wortarten-Rennen', gameHint:'Wörter kommen dir auf Schildern entgegen. Fahre rechtzeitig in die richtige Spur: Nomen, Adjektiv oder Verb! Steuern mit den Pfeiltasten ← → oder durch Tippen auf eine Spur.', gameStart:'Start', gameAgain:'Nochmal', gameOver:'Spiel vorbei!', gameBest:'Rekord', gameWord:'Wort',
  appTitle:'Klassenarbeit: Sachtext und Wortarten – Thema Schuluniform',
  chooseLang:'Wähle deine Sprache:', lensHint:'',
  nameLabel:'Dein Name (Vor- und Nachname):', start:'Los geht’s', needName:'Bitte gib deinen Namen ein.',
@@ -306,6 +314,7 @@ de:{
  a11f:'Was denkst du über Schuluniformen? Ergänze die vier Satzanfänge. Achte auf die Rechtschreibung!'
 },
 en:{
+ gameTitle:'Bonus game: Parts-of-speech race', gameHint:'Words come towards you on signs. Get into the correct lane in time: noun, adjective or verb! Steer with the arrow keys ← → or tap a lane.', gameStart:'Start', gameAgain:'Play again', gameOver:'Game over!', gameBest:'Best', gameWord:'Word',
  appTitle:'Class test: Informational text and parts of speech – topic: school uniforms',
  chooseLang:'Choose your language:', lensHint:'The instructions are translated. Your answers must be in German.',
  nameLabel:'Your name (first and last name):', start:'Start', needName:'Please enter your name.',
@@ -333,6 +342,7 @@ en:{
  a11f:'What do you think about school uniforms? Complete the four sentence beginnings. Pay attention to spelling!'
 },
 ar:{
+ gameTitle:'لعبة إضافية: سباق أقسام الكلام', gameHint:'الكلمات تأتي نحوك على لافتات. انتقل في الوقت المناسب إلى المسار الصحيح: اسم أو صفة أو فعل! تحكّم بمفاتيح الأسهم ← → أو بالنقر على المسار.', gameStart:'ابدأ', gameAgain:'العب مرة أخرى', gameOver:'انتهت اللعبة!', gameBest:'أفضل نتيجة', gameWord:'الكلمة',
  appTitle:'اختبار: نص معلوماتي وأقسام الكلام – الموضوع: الزي المدرسي',
  chooseLang:'اختر لغتك:', lensHint:'التعليمات مترجمة. يجب أن تكون إجاباتك باللغة الألمانية.',
  nameLabel:'اسمك (الاسم الأول واسم العائلة):', start:'ابدأ', needName:'من فضلك اكتب اسمك.',
@@ -360,6 +370,7 @@ ar:{
  a11f:'ما رأيك في الزي المدرسي؟ أكمل بدايات الجمل الأربع. انتبه إلى الإملاء!'
 },
 ru:{
+ gameTitle:'Бонус-игра: гонка частей речи', gameHint:'Слова едут тебе навстречу на табличках. Вовремя перестройся в правильную полосу: существительное, прилагательное или глагол! Управляй стрелками ← → или нажимай на полосу.', gameStart:'Старт', gameAgain:'Ещё раз', gameOver:'Игра окончена!', gameBest:'Рекорд', gameWord:'Слово',
  appTitle:'Контрольная работа: информационный текст и части речи – тема: школьная форма',
  chooseLang:'Выбери язык:', lensHint:'Задания переведены. Отвечать нужно на немецком языке.',
  nameLabel:'Твоё имя (имя и фамилия):', start:'Начать', needName:'Пожалуйста, введи своё имя.',
@@ -724,6 +735,169 @@ function ranglisteHTML(rows){
   return `<table class="res"><tr><th>Platz</th><th>Name</th><th class="r">Punkte</th><th class="r">Note</th><th class="r">Zeit</th></tr>${rows.map(r=>`<tr class="${me&&nz(r.name)===me?'me':''}"><td>${r.platz}.</td><td>${esc(r.name)}${r.niveau==='F'?' <span class="badge" title="Förderniveau">F</span>':''}</td><td class="r">${r.punkte} / ${MAX}</td><td class="r">${r.note??''}</td><td class="r">${r.dauer_sekunden!=null?Math.floor(r.dauer_sekunden/60)+' min':''}</td></tr>`).join('')}</table>`;
 }
 
+
+/* =================== BONUS-SPIEL: WORTARTEN-RENNEN =================== */
+const GAME_WORDS = {
+  N:['SCHULE','TASCHE','JACKE','MÜTZE','SCHUH','PAUSE','FREUND','HEFT','STIFT','TAFEL','KLASSE','UHR','FARBE','PULLOVER','KRAWATTE','HOSE','LEHRERIN','FAHRRAD','BUCH','HAUS'],
+  A:['LEISE','NEU','ALT','BLAU','WARM','KALT','SCHNELL','MÜDE','LUSTIG','SCHÖN','TEUER','BEQUEM','BUNT','KLEIN','GROSS','FREUNDLICH','SCHWER','DUNKEL','GLÜCKLICH','SAUBER'],
+  V:['LAUFEN','SPIELEN','LERNEN','SCHREIBEN','LESEN','TRAGEN','KAUFEN','WASCHEN','SINGEN','RECHNEN','MALEN','HÖREN','ANZIEHEN','FAHREN','LACHEN','SCHWIMMEN','TANZEN','SPRINGEN','DENKEN','HELFEN']
+};
+const G_COL = {N:'#3b6fd8', A:'#2f8f5b', V:'#c0392b'};
+const G_NAME = {N:'Nomen', A:'Adjektiv', V:'Verb'};
+const G_ORDER = ['N','A','V'];
+let game = null;
+
+function gameHTML(){
+  let best=0; try{ best=+localStorage.getItem('ka-game-best')||0; }catch(e){}
+  return `<div class="card" id="gameCard">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" ${dirAttr()}>🏎️ ${esc(t('gameTitle'))}</h2><span class="hint">${esc(t('gameBest'))}: <b id="gBest">${best}</b></span></div>
+    ${ins('gameHint')}
+    <div class="gwrap"><canvas id="gc" width="720" height="440"></canvas></div>
+    <div class="glanes">${G_ORDER.map(k=>`<button data-act="glane" data-v="${k}" class="gl-${k}">${G_NAME[k]}</button>`).join('')}</div>
+    <p style="text-align:center;margin-bottom:0"><button class="btn" data-act="gstart" id="gStart">▶ ${esc(t('gameStart'))}</button></p>
+  </div>`;
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function gDeck(){ return shuffle(G_ORDER.flatMap(k=>GAME_WORDS[k].map(w=>({w,k})))); }
+function initGame(){
+  const c=document.getElementById('gc'); if(!c) return;
+  if(game && game.raf) cancelAnimationFrame(game.raf);
+  const dpr=Math.min(2, window.devicePixelRatio||1), W=720, H=440;
+  c.width=W*dpr; c.height=H*dpr;
+  const ctx=c.getContext('2d'); ctx.scale(dpr,dpr);
+  game={c,ctx,W,H,running:false,over:false,lane:1,carX:1,deck:gDeck(),word:null,dist:1,dur:0,score:0,lives:3,
+        msg:'',msgCol:'#fff',msgT:0,phase:0,last:0,raf:null,flash:0,flashCol:''};
+  gDraw();
+  c.addEventListener('pointerdown', e=>{
+    if(!game.running){ gStart(); return; }
+    const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+    game.lane = x<1/3?0 : x<2/3?1 : 2;
+  });
+}
+function gNext(){
+  if(!game.deck.length) game.deck=gDeck();
+  game.word=game.deck.pop(); game.dist=1; game.checked=false;
+}
+function gStart(){
+  if(!game) return;
+  Object.assign(game,{running:true,over:false,lane:1,carX:1,score:0,lives:3,msg:'',msgT:0,deck:gDeck(),last:0,
+    dur: S.niveau==='F'?5.2:4.2});
+  gNext();
+  const b=document.getElementById('gStart'); if(b) b.style.visibility='hidden';
+  if(game.raf) cancelAnimationFrame(game.raf);
+  game.raf=requestAnimationFrame(gLoop);
+}
+function gEnd(){
+  game.running=false; game.over=true;
+  let best=0; try{ best=+localStorage.getItem('ka-game-best')||0; if(game.score>best){ localStorage.setItem('ka-game-best',game.score); best=game.score; } }catch(e){}
+  const bb=document.getElementById('gBest'); if(bb) bb.textContent=best;
+  const b=document.getElementById('gStart'); if(b){ b.style.visibility='visible'; b.textContent='↻ '+t('gameAgain'); }
+}
+function gLoop(ts){
+  if(!game || !document.body.contains(game.c)){ if(game) game.raf=null; return; }
+  const dt=Math.min(0.05, game.last ? (ts-game.last)/1000 : 0); game.last=ts;
+  if(game.running){
+    game.phase += dt*(1.6/game.dur)*3;
+    game.carX += (game.lane-game.carX)*Math.min(1, dt*14);
+    game.dist -= dt/game.dur;
+    if(!game.checked && game.dist<=0.012){
+      game.checked=true;
+      const ok = G_ORDER[game.lane]===game.word.k;
+      if(ok){ game.score++; game.msg='+1  ✓'; game.msgCol='#2fbf71'; game.flashCol='rgba(47,191,113,'; game.dur=Math.max(1.7, game.dur*0.96); }
+      else { game.lives--; game.msg=`${game.word.w} = ${G_NAME[game.word.k]}`; game.msgCol='#ff5a4f'; game.flashCol='rgba(255,70,60,'; }
+      game.msgT=ok?0.8:1.6; game.flash=1;
+      if(game.lives<=0){ gDraw(); gEnd(); }
+      else gNext();
+    }
+  }
+  game.msgT=Math.max(0, game.msgT-dt); game.flash=Math.max(0, game.flash-dt*2.5);
+  gDraw();
+  if(game.running || game.msgT>0 || game.flash>0) game.raf=requestAnimationFrame(gLoop); else game.raf=null;
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function gDraw(){
+  const {ctx,W,H}=game, hy=H*0.30, cx=W/2;
+  const roadW = p => W*0.035 + p*W*0.42;
+  // Himmel + Hügel
+  const sky=ctx.createLinearGradient(0,0,0,hy); sky.addColorStop(0,'#7cc4ff'); sky.addColorStop(1,'#d6efff');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,hy+1);
+  ctx.fillStyle='#8fcf7a'; ctx.beginPath(); ctx.moveTo(0,hy);
+  for(let x=0;x<=W;x+=20) ctx.lineTo(x, hy-14-10*Math.sin(x/70)-6*Math.sin(x/23)); ctx.lineTo(W,hy); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.globalAlpha=.85;
+  [[110,50,26],[140,44,20],[560,70,24],[590,62,18]].forEach(([x,y,r])=>{ ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); });
+  ctx.globalAlpha=1;
+  // Straße zeilenweise (Pseudo-3D)
+  for(let y=Math.floor(hy); y<H; y+=2){
+    const p=(y-hy)/(H-hy); if(p<=0.004) continue;
+    const stripe = Math.floor(1/p*2.2 + game.phase*4) % 2 === 0;
+    const rw=roadW(p);
+    ctx.fillStyle = stripe?'#5bb04a':'#4f9f40'; ctx.fillRect(0,y,W,2);
+    ctx.fillStyle = stripe?'#e04848':'#ffffff'; ctx.fillRect(cx-rw*1.1,y,rw*2.2,2);
+    ctx.fillStyle = stripe?'#6c7079':'#656972'; ctx.fillRect(cx-rw,y,rw*2,2);
+    G_ORDER.forEach((k,i)=>{ ctx.fillStyle=G_COL[k]; ctx.globalAlpha=.16; ctx.fillRect(cx-rw+i*rw*2/3,y,rw*2/3,2); });
+    ctx.globalAlpha=1;
+    if(stripe){ const lw=Math.max(1,rw*0.022); ctx.fillStyle='#fff'; ctx.fillRect(cx-rw/3-lw/2,y,lw,2); ctx.fillRect(cx+rw/3-lw/2,y,lw,2); }
+  }
+  // Spurnamen auf der Fahrbahn (vorne)
+  const pl=0.97, yl=hy+pl*(H-hy), rwl=roadW(pl);
+  ctx.font='800 15px system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=4;
+  G_ORDER.forEach((k,i)=>{ const x=cx-rwl+(i+.5)*rwl*2/3; ctx.strokeStyle=G_COL[k]; ctx.strokeText(G_NAME[k].toUpperCase(), x, yl-4); ctx.fillStyle='#fff'; ctx.fillText(G_NAME[k].toUpperCase(), x, yl-4); });
+  // Wort-Schild
+  if(game.word && (game.running || game.msgT>0)){
+    const p=1/(1+Math.max(0,game.dist)*18), y=hy+p*(H-hy), rw=roadW(p);
+    const fs=Math.max(8, rw*0.2);
+    ctx.font=`800 ${fs}px system-ui,sans-serif`;
+    const tw=ctx.measureText(game.word.w).width, sw=Math.max(tw+fs*1.2, rw*0.9), sh=fs*1.7, sy=y-sh-p*70;
+    ctx.fillStyle='#555'; ctx.fillRect(cx-sw/2+sw*0.08, sy+sh, Math.max(1.5,p*6), y-sy-sh); ctx.fillRect(cx+sw/2-sw*0.08-Math.max(1.5,p*6), sy+sh, Math.max(1.5,p*6), y-sy-sh);
+    ctx.fillStyle='#fffdf3'; ctx.strokeStyle='#1b336d'; ctx.lineWidth=Math.max(1,p*5);
+    roundRect(ctx,cx-sw/2,sy,sw,sh,Math.max(2,p*10)); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#14213d'; ctx.fillText(game.word.w, cx, sy+sh/2+1);
+  }
+  // Auto
+  const pc=0.80, yc=hy+pc*(H-hy), rwc=roadW(pc), carX=cx-rwc+(game.carX+.5)*rwc*2/3, cw=rwc*0.42, ch=cw*0.62;
+  ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(carX, yc+ch*0.55, cw*0.6, ch*0.18, 0, 0, 7); ctx.fill();
+  ctx.fillStyle='#222'; roundRect(ctx,carX-cw/2-2,yc+ch*0.15,cw*0.2,ch*0.45,4); ctx.fill(); roundRect(ctx,carX+cw/2-cw*0.2+2,yc+ch*0.15,cw*0.2,ch*0.45,4); ctx.fill();
+  ctx.fillStyle='#2b4c9b'; roundRect(ctx,carX-cw/2,yc-ch*0.25,cw,ch*0.7,ch*0.18); ctx.fill();
+  ctx.fillStyle='#1f3a7a'; roundRect(ctx,carX-cw*0.36,yc-ch*0.62,cw*0.72,ch*0.45,ch*0.16); ctx.fill();
+  ctx.fillStyle='#a9d4ff'; roundRect(ctx,carX-cw*0.3,yc-ch*0.55,cw*0.6,ch*0.3,ch*0.1); ctx.fill();
+  ctx.fillStyle='#ff4d4d'; roundRect(ctx,carX-cw*0.44,yc-ch*0.08,cw*0.16,ch*0.14,3); ctx.fill(); roundRect(ctx,carX+cw*0.28,yc-ch*0.08,cw*0.16,ch*0.14,3); ctx.fill();
+  ctx.fillStyle='#f2b632'; ctx.beginPath(); ctx.arc(carX, yc+ch*0.05, ch*0.1, 0, 7); ctx.fill();
+  // Blitz bei richtig/falsch
+  if(game.flash>0){ ctx.fillStyle=game.flashCol+(game.flash*0.35)+')'; ctx.fillRect(0,0,W,H); }
+  // Anzeige oben
+  ctx.textAlign='left'; ctx.font='800 22px system-ui,sans-serif'; ctx.fillStyle='rgba(0,0,0,.45)'; roundRect(ctx,10,10,130,40,10); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.fillText('⭐ '+game.score, 22, 31);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(0,0,0,.45)'; roundRect(ctx,W-140,10,130,40,10); ctx.fill();
+  ctx.font='22px system-ui,sans-serif'; ctx.fillStyle='#ff4d6d'; ctx.fillText('♥'.repeat(Math.max(0,game.lives))+'♡'.repeat(3-Math.max(0,game.lives)), W-22, 31);
+  if(game.running && game.word){
+    ctx.textAlign='center'; ctx.font='800 26px system-ui,sans-serif';
+    const tw=ctx.measureText(game.word.w).width+40; ctx.fillStyle='rgba(255,255,255,.92)'; roundRect(ctx,cx-tw/2,10,tw,42,12); ctx.fill();
+    ctx.fillStyle='#14213d'; ctx.fillText(game.word.w, cx, 32);
+  }
+  if(game.msgT>0){
+    ctx.textAlign='center'; ctx.font='800 30px system-ui,sans-serif'; ctx.lineWidth=6; ctx.strokeStyle='rgba(0,0,0,.55)';
+    ctx.strokeText(game.msg, cx, hy+40); ctx.fillStyle=game.msgCol; ctx.fillText(game.msg, cx, hy+40);
+  }
+  // Start / Ende
+  if(!game.running){
+    ctx.fillStyle='rgba(15,25,50,.55)'; ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center'; ctx.fillStyle='#fff';
+    if(game.over){
+      ctx.font='800 40px system-ui,sans-serif'; ctx.fillText(t('gameOver'), cx, H*0.38);
+      ctx.font='700 28px system-ui,sans-serif'; ctx.fillText('⭐ '+game.score+' '+t('points'), cx, H*0.52);
+    } else {
+      ctx.font='800 34px system-ui,sans-serif'; ctx.fillText('🏎️ Wortarten-Rennen', cx, H*0.40);
+      ctx.font='600 20px system-ui,sans-serif'; ctx.fillText('Nomen  ·  Adjektiv  ·  Verb', cx, H*0.50);
+    }
+    ctx.font='600 18px system-ui,sans-serif'; ctx.fillText('▶ '+(game.over?t('gameAgain'):t('gameStart')), cx, H*0.64);
+  }
+}
+document.addEventListener('keydown', e=>{
+  if(!game || !game.running) return;
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ game.lane=Math.max(0,game.lane-1); e.preventDefault(); }
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ game.lane=Math.min(2,game.lane+1); e.preventDefault(); }
+});
+
 /* =================== RENDERN =================== */
 const $app=document.getElementById('app'), $head=document.getElementById('head'), $nav=document.getElementById('nav'), $navin=document.getElementById('navin'), $prog=document.getElementById('prog');
 
@@ -773,7 +947,9 @@ function renderResult(){
     <p class="hint">Notenschlüssel: 1 = 75–69 · 2 = 68–59 · 3 = 58–48 · 4 = 47–36 · 5 = 35–19 · 6 = 18–0 Punkte</p>
     <p id="sendState"></p>
   </div>
+  ${gameHTML()}
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" ${dirAttr()}>${esc(t('ranking'))}</h2><button class="btn ghost small" data-act="rank">🔒 ${esc(t('rankBtn'))}</button></div></div>`;
+  initGame();
   const ss=document.getElementById('sendState');
   if(!sbOn()) return;
   if(S.sent){ ss.innerHTML=`✅ <span ${dirAttr()}>${esc(t('sent'))}</span>`; return; }
@@ -904,6 +1080,8 @@ document.addEventListener('click', e=>{
     save(); render();
   }
   else if(a==='resend'){ renderResult(); }
+  else if(a==='gstart'){ gStart(); }
+  else if(a==='glane'){ if(game && game.running) game.lane=G_ORDER.indexOf(b.dataset.v); else gStart(); }
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.id==='nm') document.querySelector('[data-act="begin"]').click(); });
 
