@@ -32,6 +32,8 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 110px}
 .th .tt{flex:1}
 .pts{flex:none;color:var(--grau);font-size:14px;white-space:nowrap;margin-top:6px}
 .ins{margin:4px 0 6px;font-weight:600}
+.ins[dir=rtl]{text-align:right;font-size:18px}
+.ins-de{margin:0 0 6px;color:var(--grau);font-size:14px}
 .hint{color:var(--grau);font-size:14px}
 input[type=text],input[type=number],input[type=password],textarea{width:100%;padding:8px 10px;border:1px solid #c5cbd6;border-radius:8px;background:#fff}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--blau);outline-offset:1px}
@@ -40,7 +42,6 @@ textarea{min-height:90px;resize:vertical}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .lbl{font-weight:600}
 [data-tr]{border-radius:4px}
-.lens-src{background:#fff3c4 !important;box-shadow:0 0 0 2px #f2b632}
 /* Aufgabe 1: Ziehen */
 .pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px;border:3px solid #f0a35e;border-radius:16px;background:#fffaf4;margin:12px 0;min-height:70px}
 .dchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #d6dbe6;border-radius:10px;padding:5px 10px;font-weight:600;letter-spacing:.3px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -121,19 +122,8 @@ table.res td.r,table.res th.r{text-align:right;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(20,25,40,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .box{background:#fff;border-radius:14px;padding:22px;width:min(440px,92vw);max-height:90vh;overflow:auto}
 .modal .box.wide{width:min(760px,96vw)}
-/* Sprachlupe */
-#lens{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:300;overflow:hidden;
-  background:radial-gradient(circle at 34% 28%,#ffffff 0%,#f5f8ff 55%,#dde6fa 100%);
-  border:7px solid var(--blau);box-shadow:0 14px 34px rgba(20,30,60,.3),inset 0 0 30px rgba(43,76,155,.28);
-  opacity:0;transform:scale(.55);transition:opacity .15s,transform .18s cubic-bezier(.3,1.4,.5,1)}
-#lens.show{opacity:1;transform:scale(1)}
-#lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 28%);pointer-events:none}
-#lens .lt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:46px 42px;text-align:center;font-weight:600;color:#14213d;filter:url(#fisheye)}
-#lens .ll{font:800 12px system-ui,sans-serif;letter-spacing:1px;color:#fff;background:var(--blau);border-radius:99px;padding:1px 8px;margin-bottom:8px}
-#lens .lopt{font-size:14px;font-weight:500;text-align:left;line-height:1.35}
-#lens .lopt b{font-weight:700}
-@media (max-width:720px){.cols{grid-template-columns:1fr}.col{min-height:120px}.prep{grid-template-columns:1fr}.split{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr}.hi h1{font-size:14px}#lens{width:240px;height:240px}#lens .lt{padding:36px 30px}}
-@media print{header,.nav,#lens{display:none}}
+@media (max-width:720px){.cols{grid-template-columns:1fr}.col{min-height:120px}.prep{grid-template-columns:1fr}.split{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr}.hi h1{font-size:14px}}
+@media print{header,.nav{display:none}}
 </style>
 </head>
 <body>
@@ -144,13 +134,6 @@ table.res td.r,table.res th.r{text-align:right;white-space:nowrap}
 <main id="app"></main>
 <div class="nav" id="nav" hidden><div class="in" id="navin"></div></div>
 <div id="modal"></div>
-<div id="lens" aria-hidden="true"><div class="lt"></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="fisheye" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="300" height="300" color-interpolation-filters="sRGB">
-    <feImage id="fishmap" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="map"/>
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
 
 <script>
 /* =========================================================
@@ -294,7 +277,6 @@ const A11F_START = ['Ich finde Schuluniformen ','Ein Vorteil ist, dass ','Ein Na
 
 /* =================== ÜBERSETZUNGEN (Bedienung + Aufgabenstellungen) =================== */
 const LANGS = [['de','Deutsch'],['en','English'],['ar','العربية'],['ru','Русский']];
-const LI = {en:0, ar:1, ru:2};
 const I18N = {
 de:{
  appTitle:'Klassenarbeit: Sachtext und Wortarten – Thema Schuluniform',
@@ -325,7 +307,7 @@ de:{
 },
 en:{
  appTitle:'Class test: Informational text and parts of speech – topic: school uniforms',
- chooseLang:'Choose your language:', lensHint:'Move the mouse over a text or tap it – the language magnifier translates it for you. Your answers must be in German.',
+ chooseLang:'Choose your language:', lensHint:'The instructions are translated. Your answers must be in German.',
  nameLabel:'Your name (first and last name):', start:'Start', needName:'Please enter your name.',
  next:'Next', prev:'Back', submit:'Hand in',
  confirmSubmit:'Do you really want to hand in your test? You cannot change anything afterwards.', yes:'Yes, hand in', cancel:'Cancel',
@@ -352,7 +334,7 @@ en:{
 },
 ar:{
  appTitle:'اختبار: نص معلوماتي وأقسام الكلام – الموضوع: الزي المدرسي',
- chooseLang:'اختر لغتك:', lensHint:'حرّك الفأرة فوق نص أو انقر عليه – عدسة اللغة تترجمه لك. يجب أن تكون إجاباتك باللغة الألمانية.',
+ chooseLang:'اختر لغتك:', lensHint:'التعليمات مترجمة. يجب أن تكون إجاباتك باللغة الألمانية.',
  nameLabel:'اسمك (الاسم الأول واسم العائلة):', start:'ابدأ', needName:'من فضلك اكتب اسمك.',
  next:'التالي', prev:'السابق', submit:'تسليم الاختبار',
  confirmSubmit:'هل تريد حقًا تسليم الاختبار؟ لن تستطيع تغيير أي شيء بعد ذلك.', yes:'نعم، سلّم', cancel:'إلغاء',
@@ -379,7 +361,7 @@ ar:{
 },
 ru:{
  appTitle:'Контрольная работа: информационный текст и части речи – тема: школьная форма',
- chooseLang:'Выбери язык:', lensHint:'Наведи мышку на текст или нажми на него – языковая лупа переведёт его. Отвечать нужно на немецком языке.',
+ chooseLang:'Выбери язык:', lensHint:'Задания переведены. Отвечать нужно на немецком языке.',
  nameLabel:'Твоё имя (имя и фамилия):', start:'Начать', needName:'Пожалуйста, введи своё имя.',
  next:'Дальше', prev:'Назад', submit:'Сдать работу',
  confirmSubmit:'Ты точно хочешь сдать работу? Потом ничего нельзя будет изменить.', yes:'Да, сдать', cancel:'Отмена',
@@ -405,118 +387,10 @@ ru:{
  a11f:'Что ты думаешь о школьной форме? Дополни четыре начала предложений. Следи за орфографией!'
 }};
 
-/* =================== ÜBERSETZUNGEN (Inhalte für die Sprachlupe) =================== */
-/* 'Deutscher Text': ['English', 'العربية', 'Русский'] */
-const DICT = {
- 'Alle gleich angezogen?':['Everyone dressed the same?','الجميع بنفس الملابس؟','Все одеты одинаково?'],
- // Sachtext regulär
- 'In Großbritannien, Japan oder Australien ist es ganz normal: Jeden Morgen ziehen die Kinder dort eine Schuluniform an.':['In Great Britain, Japan or Australia it is completely normal: every morning the children there put on a school uniform.','في بريطانيا واليابان وأستراليا هذا أمر عادي تمامًا: كل صباح يرتدي الأطفال هناك زيًا مدرسيًا.','В Великобритании, Японии или Австралии это совершенно нормально: каждое утро дети там надевают школьную форму.'],
- 'In Deutschland ist das anders.':['In Germany it is different.','في ألمانيا الأمر مختلف.','В Германии всё иначе.'],
- 'Hier gibt es keine Pflicht, in der Schule eine Uniform zu tragen.':['Here there is no obligation to wear a uniform at school.','هنا لا يوجد إلزام بارتداء زي موحّد في المدرسة.','Здесь нет обязанности носить форму в школе.'],
- 'Trotzdem wird immer wieder darüber diskutiert, ob Schuluniformen auch bei uns eine gute Idee wären.':['Nevertheless, people keep discussing whether school uniforms would be a good idea here too.','ومع ذلك يدور النقاش دائمًا حول ما إذا كان الزي المدرسي فكرة جيدة عندنا أيضًا.','Тем не менее снова и снова обсуждают, была бы школьная форма хорошей идеей и у нас.'],
- 'Einige Schulen in Deutschland haben deshalb „Schulkleidung“ eingeführt.':['That is why some schools in Germany have introduced “school clothing”.','لذلك أدخلت بعض المدارس في ألمانيا „الملابس المدرسية“.','Поэтому некоторые школы в Германии ввели «школьную одежду».'],
- 'Unter „Schulkleidung“ versteht man Kleidungsstücke wie T-Shirts, Pullover oder Jacken, die alle die gleiche Farbe haben und mit dem Logo der Schule bedruckt sind.':['“School clothing” means pieces of clothing such as T-shirts, sweaters or jackets that all have the same colour and are printed with the school’s logo.','يُقصد بـ„الملابس المدرسية“ قطع ملابس مثل القمصان والكنزات والسترات، كلها بنفس اللون ومطبوع عليها شعار المدرسة.','Под «школьной одеждой» понимают такие вещи, как футболки, свитеры или куртки одного цвета с логотипом школы.'],
- 'Anders als bei einer strengen Uniform dürfen die Schülerinnen und Schüler Hose, Rock und Schuhe meistens selbst aussuchen.':['Unlike with a strict uniform, the students can usually choose their trousers, skirts and shoes themselves.','على عكس الزي الموحّد الصارم، يمكن للتلاميذ في الغالب اختيار البنطال والتنورة والحذاء بأنفسهم.','В отличие от строгой формы, ученики обычно могут сами выбирать брюки, юбку и обувь.'],
- 'Befürworter sagen, dass eine einheitliche Kleidung die Gemeinschaft stärkt.':['Supporters say that clothing that is the same for everyone strengthens the community.','يقول المؤيدون إن الملابس الموحّدة تقوّي روح الجماعة.','Сторонники говорят, что одинаковая одежда укрепляет коллектив.'],
- 'Wer das gleiche Logo trägt, fühlt sich als Teil der Schule.':['Anyone who wears the same logo feels like part of the school.','من يرتدي نفس الشعار يشعر بأنه جزء من المدرسة.','Кто носит одинаковый логотип, чувствует себя частью школы.'],
- 'Außerdem gibt es weniger Streit um teure Marken.':['In addition, there are fewer arguments about expensive brands.','بالإضافة إلى ذلك، يقلّ الخلاف حول الماركات الغالية.','Кроме того, меньше ссор из-за дорогих брендов.'],
- 'Kinder, deren Eltern wenig Geld haben, werden nicht mehr wegen ihrer Kleidung ausgelacht.':['Children whose parents have little money are no longer laughed at because of their clothes.','الأطفال الذين لدى أهلهم القليل من المال لم يعودوا يتعرّضون للسخرية بسبب ملابسهم.','Над детьми, у родителей которых мало денег, больше не смеются из-за их одежды.'],
- 'Viele finden es auch praktisch, morgens nicht lange überlegen zu müssen, was sie anziehen sollen.':['Many also find it practical not to have to think for a long time in the morning about what to wear.','ويجد كثيرون أنه من العملي ألّا يضطروا في الصباح إلى التفكير طويلًا فيما سيرتدونه.','Многим также удобно, что утром не нужно долго думать, что надеть.'],
- 'Doch es gibt auch Kritik.':['But there is also criticism.','لكن هناك أيضًا انتقادات.','Но есть и критика.'],
- 'Manche Jugendliche möchten mit ihrer Kleidung zeigen, wer sie sind.':['Some young people want to show who they are with their clothes.','بعض الشباب يريدون أن يُظهروا بملابسهم من هم.','Некоторые подростки хотят показать с помощью одежды, кто они такие.'],
- 'Eine Uniform nimmt ihnen diese Möglichkeit.':['A uniform takes this opportunity away from them.','الزي الموحّد يسلبهم هذه الفرصة.','Форма отнимает у них эту возможность.'],
- 'Andere befürchten hohe Kosten, denn die Kleidung muss oft extra bestellt werden.':['Others fear high costs, because the clothes often have to be ordered specially.','ويخشى آخرون من التكاليف العالية، لأن الملابس غالبًا ما يجب طلبها بشكل خاص.','Другие опасаются больших расходов, ведь одежду часто приходится заказывать отдельно.'],
- 'Ob Schulkleidung eingeführt wird, entscheiden deshalb meistens Schulleitung, Eltern und Schüler gemeinsam.':['That is why the school management, parents and students usually decide together whether school clothing is introduced.','لذلك تقرّر إدارة المدرسة والأهل والتلاميذ معًا في الغالب ما إذا كانت الملابس المدرسية ستُعتمد.','Поэтому вводить ли школьную одежду, обычно решают вместе администрация школы, родители и ученики.'],
- // Sachtext Förderniveau
- 'In vielen Ländern tragen Kinder in der Schule eine Uniform.':['In many countries, children wear a uniform at school.','في كثير من البلدان يرتدي الأطفال زيًا موحّدًا في المدرسة.','Во многих странах дети носят в школе форму.'],
- 'Zum Beispiel in Großbritannien und in Japan.':['For example in Great Britain and in Japan.','مثلًا في بريطانيا واليابان.','Например, в Великобритании и в Японии.'],
- 'In Deutschland muss man keine Uniform tragen.':['In Germany you do not have to wear a uniform.','في ألمانيا لا يجب ارتداء زي موحّد.','В Германии носить форму не обязательно.'],
- 'Aber viele Menschen sprechen darüber.':['But many people talk about it.','لكن كثيرًا من الناس يتحدثون عن ذلك.','Но многие люди об этом говорят.'],
- 'Einige Schulen in Deutschland haben Schulkleidung.':['Some schools in Germany have school clothing.','بعض المدارس في ألمانيا لديها ملابس مدرسية.','В некоторых школах Германии есть школьная одежда.'],
- 'Schulkleidung sind zum Beispiel T-Shirts oder Pullover.':['School clothing is, for example, T-shirts or sweaters.','الملابس المدرسية هي مثلًا قمصان أو كنزات.','Школьная одежда – это, например, футболки или свитеры.'],
- 'Sie haben alle die gleiche Farbe und das Logo der Schule.':['They all have the same colour and the school’s logo.','كلها بنفس اللون وعليها شعار المدرسة.','Они все одного цвета и с логотипом школы.'],
- 'Hose, Rock und Schuhe darf man meistens selbst aussuchen.':['You can usually choose trousers, skirts and shoes yourself.','يمكن في الغالب اختيار البنطال والتنورة والحذاء بنفسك.','Брюки, юбку и обувь обычно можно выбрать самому.'],
- 'Viele Menschen finden Schulkleidung gut.':['Many people think school clothing is good.','كثير من الناس يرون أن الملابس المدرسية جيدة.','Многие люди считают школьную одежду хорошей.'],
- 'Alle sehen gleich aus.':['Everyone looks the same.','الجميع يبدون متشابهين.','Все выглядят одинаково.'],
- 'Das ist gut für die Gemeinschaft.':['That is good for the community.','هذا جيد للجماعة.','Это хорошо для коллектива.'],
- 'Es gibt weniger Streit um teure Marken.':['There are fewer arguments about expensive brands.','يقلّ الخلاف حول الماركات الغالية.','Меньше ссор из-за дорогих брендов.'],
- 'Niemand wird wegen seiner Kleidung ausgelacht.':['Nobody is laughed at because of their clothes.','لا أحد يتعرّض للسخرية بسبب ملابسه.','Никого не высмеивают из-за одежды.'],
- 'Manche Menschen finden Schulkleidung nicht gut.':['Some people don’t think school clothing is good.','بعض الناس لا يرون أن الملابس المدرسية جيدة.','Некоторые люди считают школьную одежду плохой идеей.'],
- 'Jugendliche wollen mit ihrer Kleidung zeigen, wer sie sind.':['Young people want to show who they are with their clothes.','الشباب يريدون أن يُظهروا بملابسهم من هم.','Подростки хотят показать с помощью одежды, кто они такие.'],
- 'Die Kleidung kostet auch Geld.':['The clothes also cost money.','الملابس تكلّف مالًا أيضًا.','Одежда к тому же стоит денег.'],
- 'Deshalb entscheiden Schule, Eltern und Schüler zusammen.':['That is why the school, parents and students decide together.','لذلك تقرّر المدرسة والأهل والتلاميذ معًا.','Поэтому школа, родители и ученики решают вместе.'],
- // Aufgabe 4
- 'In Deutschland muss man in der Schule keine Uniform tragen.':['In Germany you don’t have to wear a uniform at school.','في ألمانيا لا يجب ارتداء زي موحّد في المدرسة.','В Германии в школе не обязательно носить форму.'],
- 'Mit Schulkleidung gibt es weniger Streit wegen teurer Markenkleidung.':['With school clothing there are fewer arguments about expensive brand-name clothes.','مع الملابس المدرسية يقلّ الخلاف حول ملابس الماركات الغالية.','Со школьной одеждой меньше ссор из-за дорогой брендовой одежды.'],
- 'Hose, Rock und Schuhe dürfen die Schülerinnen und Schüler oft selbst auswählen.':['The students can often choose trousers, skirts and shoes themselves.','يمكن للتلاميذ غالبًا اختيار البنطال والتنورة والحذاء بأنفسهم.','Брюки, юбку и обувь ученики часто могут выбрать сами.'],
- 'Manche Jugendliche wollen mit ihrer Kleidung ihre Persönlichkeit zeigen.':['Some young people want to show their personality with their clothes.','بعض الشباب يريدون إظهار شخصيتهم من خلال ملابسهم.','Некоторые подростки хотят показать свою личность через одежду.'],
- // Aufgabe 2, 5, 6, 10
- 'Der Pulli liegt auf der Kiste.':['The sweater is lying on the box.','الكنزة موضوعة على الصندوق.','Свитер лежит на ящике.'],
- 'Wo- oder Wohin-Satz?':['A “Wo?” (where?) or a “Wohin?” (where to?) sentence?','جملة „Wo?“ (أين؟) أم جملة „Wohin?“ (إلى أين؟)؟','Предложение «Wo?» (где?) или «Wohin?» (куда?)?'],
- 'Wo?':['Where? (position)','أين؟ (المكان)','Где? (место)'],
- 'Wohin?':['Where to? (direction)','إلى أين؟ (الاتجاه)','Куда? (направление)'],
- 'Unter „Schulkleidung“ versteht man Kleidungsstücke wie …':['“School clothing” means pieces of clothing such as …','يُقصد بـ„الملابس المدرسية“ قطع ملابس مثل …','Под «школьной одеждой» понимают такие вещи, как …'],
- 'Warum gibt es mit Schulkleidung weniger Streit?':['Why are there fewer arguments with school clothing?','لماذا يقلّ الخلاف مع الملابس المدرسية؟','Почему со школьной одеждой меньше ссор?'],
- 'Mit Schulkleidung gibt es weniger Streit, weil …':['With school clothing there are fewer arguments because …','مع الملابس المدرسية يقلّ الخلاف لأن …','Со школьной одеждой меньше ссор, потому что …'],
- 'Warum finden manche Jugendliche eine Uniform nicht gut?':['Why do some young people not like a uniform?','لماذا لا يحب بعض الشباب الزي الموحّد؟','Почему некоторым подросткам не нравится форма?'],
- 'Manche Jugendliche finden eine Uniform nicht gut, weil …':['Some young people don’t like a uniform because …','بعض الشباب لا يحبون الزي الموحّد لأن …','Некоторым подросткам не нравится форма, потому что …'],
- 'Es gibt weniger Streit, weil es keine Hausaufgaben mehr gibt.':['There are fewer arguments because there is no more homework.','يقلّ الخلاف لأنه لم تعد هناك واجبات منزلية.','Ссор меньше, потому что больше нет домашних заданий.'],
- 'Es gibt weniger Streit, weil alle das Gleiche tragen und teure Marken nicht mehr wichtig sind.':['There are fewer arguments because everyone wears the same and expensive brands are no longer important.','يقلّ الخلاف لأن الجميع يرتدون الشيء نفسه ولم تعد الماركات الغالية مهمة.','Ссор меньше, потому что все носят одно и то же и дорогие бренды больше не важны.'],
- 'Es gibt weniger Streit, weil die Schule größer ist.':['There are fewer arguments because the school is bigger.','يقلّ الخلاف لأن المدرسة أكبر.','Ссор меньше, потому что школа больше.'],
- 'Manche finden eine Uniform nicht gut, weil Uniformen immer bunt sind.':['Some don’t like a uniform because uniforms are always colourful.','البعض لا يحبون الزي الموحّد لأن الأزياء الموحّدة ملوّنة دائمًا.','Некоторым не нравится форма, потому что форма всегда пёстрая.'],
- 'Manche finden eine Uniform nicht gut, weil sie lieber in Japan wohnen.':['Some don’t like a uniform because they would rather live in Japan.','البعض لا يحبون الزي الموحّد لأنهم يفضّلون العيش في اليابان.','Некоторым не нравится форма, потому что они лучше жили бы в Японии.'],
- 'Manche finden eine Uniform nicht gut, weil sie mit ihrer Kleidung zeigen wollen, wer sie sind.':['Some don’t like a uniform because they want to show who they are with their clothes.','البعض لا يحبون الزي الموحّد لأنهم يريدون أن يُظهروا بملابسهم من هم.','Некоторым не нравится форма, потому что они хотят показать одеждой, кто они такие.'],
- // Aufgabe 8 (Förder)
- 'Das Wetter in Japan':['The weather in Japan','الطقس في اليابان','Погода в Японии'],
- 'Nachteile – und wer entscheidet?':['Disadvantages – and who decides?','العيوب – ومن يقرّر؟','Недостатки – и кто решает?'],
- 'Was ist Schulkleidung?':['What is school clothing?','ما هي الملابس المدرسية؟','Что такое школьная одежда?'],
- 'Wilde Tiere im Wald':['Wild animals in the forest','حيوانات برية في الغابة','Дикие животные в лесу'],
- 'Vorteile von Schulkleidung':['Advantages of school clothing','مزايا الملابس المدرسية','Преимущества школьной одежды'],
- 'Schuluniformen in anderen Ländern und in Deutschland':['School uniforms in other countries and in Germany','الزي المدرسي في بلدان أخرى وفي ألمانيا','Школьная форма в других странах и в Германии'],
- // Diagramm
- 'Schuluniform an unserer Schule? (12- bis 14-Jährige)':['School uniforms at our school? (12- to 14-year-olds)','زي مدرسي في مدرستنا؟ (أعمار 12 إلى 14 سنة)','Школьная форма в нашей школе? (12–14 лет)'],
- '„Sollte es an deiner Schule eine Schuluniform geben?“':['“Should there be a school uniform at your school?”','„هل يجب أن يكون هناك زي مدرسي في مدرستك؟“','«Должна ли в твоей школе быть школьная форма?»'],
- 'Von 500 befragten Schülerinnen und Schülern haben geantwortet:':['Of 500 students asked, these were the answers:','من بين 500 تلميذ وتلميذة شملهم الاستطلاع، كانت الإجابات:','Из 500 опрошенных учениц и учеников ответили:'],
- 'Ja, auf jeden Fall':['Yes, definitely','نعم، بالتأكيد','Да, обязательно'],
- 'Eher ja':['Rather yes','ربما نعم','Скорее да'],
- 'Eher nein':['Rather no','ربما لا','Скорее нет'],
- 'Nein, auf keinen Fall':['No, definitely not','لا، بالتأكيد لا','Нет, ни в коем случае'],
- 'Ist mir egal':['I don’t care','لا يهمّني','Мне всё равно'],
- 'Quelle: Schülerzeitung „Pausenhof“, 2025':['Source: school newspaper “Pausenhof”, 2025','المصدر: صحيفة المدرسة „Pausenhof“، 2025','Источник: школьная газета «Pausenhof», 2025'],
- 'In der Grafik geht es um das Thema ___.':['The chart is about the topic ___.','يتناول الرسم البياني موضوع ___.','Тема диаграммы: ___.'],
- 'Die Grafik stammt aus der ___.':['The chart comes from the ___.','الرسم البياني مأخوذ من ___.','Диаграмма взята из ___.'],
- 'Sie ist aus dem Jahr ___.':['It is from the year ___.','وهو من عام ___.','Она за ___ год.'],
- 'In der Grafik werden die Ergebnisse einer Umfrage zusammengefasst.':['The chart summarizes the results of a survey.','يلخّص الرسم البياني نتائج استطلاع رأي.','На диаграмме обобщены результаты опроса.'],
- 'Befragt wurden ___ Schülerinnen und Schüler im Alter von ___ Jahren.':['___ students aged ___ were asked.','شمل الاستطلاع ___ تلميذًا وتلميذة في عمر ___ سنة.','Было опрошено ___ учениц и учеников в возрасте ___ лет.'],
- 'Handys in der Schule':['Mobile phones at school','الهواتف المحمولة في المدرسة','Мобильные телефоны в школе'],
- 'Schuluniformen':['School uniforms','الأزياء المدرسية','Школьная форма'],
- 'Haustiere':['Pets','الحيوانات الأليفة','Домашние животные'],
- 'Tageszeitung':['Daily newspaper','صحيفة يومية','Ежедневная газета'],
- 'Schülerzeitung „Pausenhof“':['School newspaper “Pausenhof”','صحيفة المدرسة „Pausenhof“','Школьная газета «Pausenhof»'],
- 'Fernsehsendung':['TV programme','برنامج تلفزيوني','Телепередача'],
- '6 bis 8':['6 to 8','من 6 إلى 8','от 6 до 8'],
- '12 bis 14':['12 to 14','من 12 إلى 14','от 12 до 14'],
- '18 bis 20':['18 to 20','من 18 إلى 20','от 18 до 20'],
- 'Was antworten die meisten Befragten?':['What did most of the people asked answer?','بماذا أجاب معظم المشاركين؟','Что ответило большинство опрошенных?'],
- 'Die meisten Befragten …':['Most of the people asked …','معظم المشاركين …','Большинство опрошенных …'],
- 'Wie vielen Befragten ist das Thema egal?':['How many of the people asked don’t care about the topic?','كم عدد المشاركين الذين لا يهمّهم الموضوع؟','Скольким опрошенным эта тема безразлична?'],
- '___ Befragten ist das Thema egal.':['___ of the people asked don’t care about the topic.','___ من المشاركين لا يهمّهم الموضوع.','___ опрошенным тема безразлична.'],
- 'sagen „Ja, auf jeden Fall“.':['say “Yes, definitely”.','يقولون „نعم، بالتأكيد“.','говорят «Да, обязательно».'],
- 'sagen „Eher ja“.':['say “Rather yes”.','يقولون „ربما نعم“.','говорят «Скорее да».'],
- 'sagen „Eher nein“.':['say “Rather no”.','يقولون „ربما لا“.','говорят «Скорее нет».'],
- 'sagen „Ist mir egal“.':['say “I don’t care”.','يقولون „لا يهمّني“.','говорят «Мне всё равно».'],
- // Aufgabe 11 (Förder)
- 'Ich finde Schuluniformen …':['I think school uniforms are …','أرى أن الزي المدرسي …','Я считаю, что школьная форма …'],
- 'Ein Vorteil ist, dass …':['One advantage is that …','من المزايا أنّ …','Одно преимущество в том, что …'],
- 'Ein Nachteil ist, dass …':['One disadvantage is that …','من العيوب أنّ …','Один недостаток в том, что …'],
- 'Außerdem …':['In addition …','بالإضافة إلى ذلك …','Кроме того …'],
- 'Abschnitt':['Section','الفقرة','Часть'],
- 'Zeile … bis Zeile …':['line … to line …','من السطر … إلى السطر …','со строки … по строку …']
-};
 
 /* =================== ZUSTAND =================== */
 function fresh(){
-  return {lang:'de', lensOn:true, niveau:'R', name:'', start:null, end:null, page:0, submitted:false, sent:false, result:null, a3shown:false,
+  return {lang:'de', niveau:'R', name:'', start:null, end:null, page:0, submitted:false, sent:false, result:null, a3shown:false,
     a1:{pos:{}, gross:{}},
     a2:{prep:Array(7).fill(''), satz:Array(7).fill(''), unter:Array(7).fill(''), wo:Array(7).fill('')},
     a3:'', a4:{cur:'a',a:null,b:null,c:null,d:null}, a4f:{cur:'a',a:null,b:null,c:null,d:null},
@@ -543,10 +417,14 @@ const words = s => (s||'').trim().split(/\s+/).filter(Boolean);
 const clean = w => w.replace(/[^\p{L}\p{N}-]/gu,'');
 function hash(s){ let h=5381; for(const c of s) h=((h<<5)+h+c.charCodeAt(0))>>>0; return h; }
 const TR = (txt, tag='span', cls='') => `<${tag} data-tr="${esc(txt)}"${cls?` class="${cls}"`:''}>${esc(txt)}</${tag}>`;
-const TI = (key, tag='span', cls='') => `<${tag} data-tr="i:${key}"${cls?` class="${cls}"`:''}>${esc(de(key))}</${tag}>`;
+const TI = (key, tag='span', cls='') => `<${tag}${cls?` class="${cls}"`:''} ${dirAttr()}>${esc(t(key))}</${tag}>`;
 
+function ins(key){
+  if(S.lang==='de') return `<p class="ins">${esc(de(key))}</p>`;
+  return `<p class="ins" ${dirAttr()} lang="${S.lang}">${esc(t(key))} ${esc(t('answerDe'))}</p><p class="ins-de" lang="de">DE: ${esc(de(key))}</p>`;
+}
 function head(nr, key, pts){
-  return `<div class="th"><div class="num">${nr}</div><div class="tt"><p class="ins" data-tr="i:${key}">${esc(de(key))}</p></div><div class="pts">__ / ${pts} P.</div></div>`;
+  return `<div class="th"><div class="num">${nr}</div><div class="tt">${ins(key)}</div><div class="pts">__ / ${pts} P.</div></div>`;
 }
 function inp(k, attrs=''){ return `<input type="text" data-k="${k}" value="${esc(getPath(k))}" autocomplete="off" spellcheck="false" ${attrs}>`; }
 function sel(k, opts){ const v=getPath(k); return `<select data-k="${k}" data-tr="@sel"><option value="">${esc(de('choose'))}</option>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`; }
@@ -624,7 +502,7 @@ function pA1(){
   const pool = F()?POOL_F:POOL_R;
   return `<div class="card">${head(1,F()?'a1f':'a1',30)}
     <div class="pool" data-drop="" id="pool">${pool.filter(w=>!S.a1.pos[w]).map(chipHTML).join('') || '<span class="hint">✓</span>'}</div>
-    <div class="cols">${KATS.map(([k,dk,ik])=>`<div class="col${selWord?' target':''}" data-drop="${k}"><h3>${TI(ik)}</h3>${pool.filter(w=>S.a1.pos[w]===k).map(chipHTML).join('')}</div>`).join('')}</div>
+    <div class="cols">${KATS.map(([k,dk,ik])=>`<div class="col${selWord?' target':''}" data-drop="${k}"><h3>${esc(de(ik))}${S.lang!=='de'?` <span class="hint" ${dirAttr()}>(${esc(t(ik))})</span>`:''}</h3>${pool.filter(w=>S.a1.pos[w]===k).map(chipHTML).join('')}</div>`).join('')}</div>
     <p class="hint">${TI('dragHint')}</p>
     <p class="hint" style="text-align:right">${F()?'15 P. + 15 P. (R)':'15 P. + 15 P. (R)'}</p></div>`;
 }
@@ -654,7 +532,7 @@ function pA3(){
   return `<div class="card">${head(3,'a3',1)}
     <div class="textbox" style="text-align:center"><h3>${TR(TEXT[S.niveau].title)}</h3><div class="illu">${ILLU}</div></div>
     <div style="margin-top:12px">${inp('a3','placeholder="Ich denke, in dem Text geht es um …"')}</div>
-    ${S.a3shown?`<div style="margin-top:18px"><p class="ins" data-tr="i:a3b">${esc(de('a3b'))}</p>${textHTML(false)}</div>`:`<p style="margin-top:14px"><button class="btn ghost" data-act="showtext" data-tr="i:showText">${esc(de('showText'))}</button></p>`}
+    ${S.a3shown?`<div style="margin-top:18px">${ins('a3b')}${textHTML(false)}</div>`:`<p style="margin-top:14px"><button class="btn ghost" data-act="showtext">${esc(t('showText'))}</button></p>`}
   </div>`;
 }
 function pA4(){
@@ -854,21 +732,19 @@ function renderHead(){
   $head.innerHTML = `<h1 data-tr="i:appTitle">${esc(de('appTitle'))}</h1>
     ${S.name?`<span class="who">${esc(S.name)}</span>`:''}
     ${S.niveau==='F'?'<span class="badge">Förderniveau</span>':''}
-    ${S.lang!=='de'?`<button class="btn small ${S.lensOn?'on':'ghost'}" data-act="lens" title="Sprachlupe an/aus">🔍 ${S.lensOn?'Lupe an':'Lupe aus'}</button>`:''}
     ${!S.submitted?`<select id="langSel" aria-label="Sprache">${LANGS.map(([c,n])=>`<option value="${c}" ${S.lang===c?'selected':''}>${n}</option>`).join('')}</select>`:''}
     ${running?`<button class="btn ghost small" data-act="foerder">${S.niveau==='F'?'Regulär':'vereinfachen'}</button>`:''}`;
 }
 function render(){
-  hideLens();
   renderHead();
   if(S.submitted) return renderResult();
   if(!S.start) return renderStart();
   const p=S.page;
   $app.innerHTML = PAGES[p]();
   $nav.hidden=false;
-  $navin.innerHTML = `<button class="btn ghost" data-act="prev" data-tr="i:prev" ${p===0?'disabled':''}>← ${esc(de('prev'))}</button>
-    <span class="pg">Seite ${p+1} / ${PAGES.length} · <span data-tr="i:autosave">${esc(de('autosave'))}</span></span>
-    ${p<PAGES.length-1?`<button class="btn" data-act="next" data-tr="i:next">${esc(de('next'))} →</button>`:`<button class="btn warn" data-act="submit" data-tr="i:submit">${esc(de('submit'))}</button>`}`;
+  $navin.innerHTML = `<button class="btn ghost" data-act="prev" ${p===0?'disabled':''}>${S.lang==='ar'?'→':'←'} ${esc(t('prev'))}</button>
+    <span class="pg">Seite ${p+1} / ${PAGES.length} · <span ${dirAttr()}>${esc(t('autosave'))}</span></span>
+    ${p<PAGES.length-1?`<button class="btn" data-act="next">${esc(t('next'))} ${S.lang==='ar'?'←':'→'}</button>`:`<button class="btn warn" data-act="submit">${esc(t('submit'))}</button>`}`;
   $prog.style.width = ((p+1)/PAGES.length*100)+'%';
 }
 function renderStart(){
@@ -877,11 +753,11 @@ function renderStart(){
     <h2 style="margin-top:0" data-tr="i:appTitle">${esc(de('appTitle'))}</h2>
     <p class="lbl">${LANGS.map(([c])=>`<span ${c==='ar'?'dir="rtl"':''}>${esc(I18N[c].chooseLang)}</span>`).join(' · ')}</p>
     <div class="langs">${LANGS.map(([c,n])=>`<button data-act="lang" data-v="${c}" class="${S.lang===c?'on':''}" ${c==='ar'?'dir="rtl"':''}>${n}</button>`).join('')}</div>
-    ${S.lang!=='de'?`<div class="lenshint" ${dirAttr()}><span style="font-size:26px">🔍</span><span>${esc(t('lensHint'))}</span></div>`:''}
-    <label class="lbl" for="nm" data-tr="i:nameLabel">${esc(de('nameLabel'))}</label>
+    ${S.lang!=='de'?`<div class="lenshint" ${dirAttr()}><span>${esc(t('lensHint'))}</span></div>`:''}
+    <label class="lbl" for="nm" ${dirAttr()}>${esc(t('nameLabel'))}</label>
     <input type="text" id="nm" data-k="name" value="${esc(S.name)}" maxlength="40" autocomplete="off" style="margin:6px 0 4px">
     <p class="err" id="nmErr"></p>
-    <button class="btn" data-act="begin" data-tr="i:start" style="width:100%;padding:12px">${esc(de('start'))}</button>
+    <button class="btn" data-act="begin" style="width:100%;padding:12px">${esc(t('start'))}</button>
     <p style="text-align:center;margin:16px 0 0"><button class="linkbtn" data-act="rank">🔒 Rangliste (Lehrkraft)</button></p>
   </div>`;
 }
@@ -889,20 +765,20 @@ function renderResult(){
   $nav.hidden=true; $prog.style.width='100%';
   const r=S.result;
   $app.innerHTML = `<div class="card">
-    <h2 style="margin-top:0"><span data-tr="i:result">${esc(de('result'))}</span>: ${esc(S.name)} ${r.niveau==='F'?'<span class="badge">Förderniveau</span>':''}</h2>
-    <div class="row" style="gap:24px"><div><span class="big">${r.total}</span> <span class="hint">/ ${MAX} Punkte</span></div><div class="row"><span class="lbl" data-tr="i:grade">${esc(de('grade'))}:</span><span class="note">${r.note}</span></div></div>
+    <h2 style="margin-top:0"><span ${dirAttr()}>${esc(t('result'))}</span>: ${esc(S.name)} ${r.niveau==='F'?'<span class="badge">Förderniveau</span>':''}</h2>
+    <div class="row" style="gap:24px"><div><span class="big">${r.total}</span> <span class="hint">/ ${MAX} Punkte</span></div><div class="row"><span class="lbl">${esc(t('grade'))}:</span><span class="note">${r.note}</span></div></div>
     <table class="res" style="margin-top:10px"><tr><th>Nr.</th><th>Aufgabe</th><th class="r">Punkte</th></tr>
       ${r.items.map(i=>`<tr><td>${i.nr}</td><td>${esc(i.titel)}${CONFIG.LOESUNGEN_ZEIGEN&&i.info?`<br><span class="hint">${esc(i.info)}</span>`:''}</td><td class="r">${String(i.p).replace('.',',')} / ${String(i.max).replace('.',',')}</td></tr>`).join('')}
       <tr><th></th><th>Gesamt</th><th class="r">${String(r.total).replace('.',',')} / ${MAX}</th></tr></table>
     <p class="hint">Notenschlüssel: 1 = 75–69 · 2 = 68–59 · 3 = 58–48 · 4 = 47–36 · 5 = 35–19 · 6 = 18–0 Punkte</p>
     <p id="sendState"></p>
   </div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" data-tr="i:ranking">${esc(de('ranking'))}</h2><button class="btn ghost small" data-act="rank" data-tr="i:rankBtn">🔒 ${esc(de('rankBtn'))}</button></div></div>`;
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" ${dirAttr()}>${esc(t('ranking'))}</h2><button class="btn ghost small" data-act="rank">🔒 ${esc(t('rankBtn'))}</button></div></div>`;
   const ss=document.getElementById('sendState');
   if(!sbOn()) return;
-  if(S.sent){ ss.innerHTML=`✅ <span data-tr="i:sent">${esc(de('sent'))}</span>`; return; }
+  if(S.sent){ ss.innerHTML=`✅ <span ${dirAttr()}>${esc(t('sent'))}</span>`; return; }
   ss.textContent='…';
-  senden().then(ok=>{ ss.innerHTML = ok ? `✅ <span data-tr="i:sent">${esc(de('sent'))}</span>` : `<span class="err" data-tr="i:sendErr">${esc(de('sendErr'))}</span> <button class="btn small" data-act="resend" data-tr="i:retry">${esc(de('retry'))}</button><br><span class="hint">${esc(window._sendErr||'')}</span>`; });
+  senden().then(ok=>{ ss.innerHTML = ok ? `✅ <span ${dirAttr()}>${esc(t('sent'))}</span>` : `<span class="err">${esc(t('sendErr'))}</span> <button class="btn small" data-act="resend">${esc(t('retry'))}</button><br><span class="hint">${esc(window._sendErr||'')}</span>`; });
 }
 
 /* =================== MODALE =================== */
@@ -910,7 +786,7 @@ const $modal=document.getElementById('modal');
 function closeModal(){ $modal.innerHTML=''; }
 function confirmModal(){
   const tr = S.lang!=='de' ? `<p ${dirAttr()} style="color:var(--grau)">${esc(t('confirmSubmit'))}</p>` : '';
-  $modal.innerHTML=`<div class="modal"><div class="box"><p style="font-size:18px;font-weight:600">${esc(de('confirmSubmit'))}</p>${tr}<div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo" data-tr="i:cancel">${esc(de('cancel'))}</button><button class="btn warn" id="mOk" data-tr="i:yes">${esc(de('yes'))}</button></div></div></div>`;
+  $modal.innerHTML=`<div class="modal"><div class="box"><p style="font-size:18px;font-weight:600">${esc(de('confirmSubmit'))}</p>${tr}<div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">${esc(t('cancel'))}</button><button class="btn warn" id="mOk">${esc(t('yes'))}</button></div></div></div>`;
   document.getElementById('mNo').onclick=closeModal;
   document.getElementById('mOk').onclick=()=>{ closeModal(); S.end=Date.now(); S.result=auswerten(); S.submitted=true; save(); render(); window.scrollTo(0,0); };
 }
@@ -946,64 +822,6 @@ function rankModal(){
   });
 }
 
-/* =================== SPRACHLUPE =================== */
-const $lens=document.getElementById('lens'), $lt=$lens.querySelector('.lt');
-let lensSrc=null;
-(function makeFishMap(){
-  try{
-    const size=300, c=document.createElement('canvas'); c.width=c.height=size;
-    const g=c.getContext('2d'), img=g.createImageData(size,size), half=size/2, SCALE=60;
-    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
-      const nx=(x-half)/half, ny=(y-half)/half, r=Math.hypot(nx,ny); let dx=0, dy=0;
-      if(r<1){ const f=-0.22*(1-r*r); dx=nx*half*f; dy=ny*half*f; }
-      const i=(y*size+x)*4;
-      img.data[i]=Math.max(0,Math.min(255,Math.round(128+dx/SCALE*255)));
-      img.data[i+1]=Math.max(0,Math.min(255,Math.round(128+dy/SCALE*255)));
-      img.data[i+2]=128; img.data[i+3]=255;
-    }
-    g.putImageData(img,0,0);
-    const url=c.toDataURL(), fe=document.getElementById('fishmap');
-    fe.setAttribute('href',url); fe.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
-  }catch(e){ /* ohne Verzerrung weiter */ }
-})();
-function trFor(el){
-  const k=el.dataset.tr, li=LI[S.lang];
-  if(li==null) return null;
-  if(k==='@sel'){
-    const rows=[...el.options].filter(o=>o.value && DICT[o.value]).map(o=>`<div><b>${esc(o.value)}</b> → ${esc(DICT[o.value][li])}</div>`);
-    return rows.length ? {html:`<div class="lopt" ${dirAttr()}>${rows.join('')}</div>`, len:rows.join('').length/3} : null;
-  }
-  if(k.startsWith('i:')){ const key=k.slice(2); const v=I18N[S.lang][key]; return v ? {txt:v} : null; }
-  const d=DICT[k]; return d ? {txt:d[li]} : null;
-}
-function hideLens(){ $lens.classList.remove('show'); if(lensSrc){ lensSrc.classList.remove('lens-src'); lensSrc=null; } }
-function lensAt(target, x, y){
-  if(S.lang==='de' || !S.lensOn || drag){ hideLens(); return; }
-  const el = target && target.closest ? target.closest('[data-tr]') : null;
-  if(!el){ hideLens(); return; }
-  const tr=trFor(el); if(!tr){ hideLens(); return; }
-  if(el!==lensSrc){
-    if(lensSrc) lensSrc.classList.remove('lens-src');
-    lensSrc=el; el.classList.add('lens-src');
-    const name = {en:'ENGLISH',ar:'العربية',ru:'РУССКИЙ'}[S.lang];
-    if(tr.html){ $lt.innerHTML=`<span class="ll">${name}</span>${tr.html}`; $lt.style.fontSize=''; }
-    else {
-      const L=tr.txt.length, fs = L<40?22 : L<90?18 : L<160?15.5 : L<240?13.5 : 12;
-      $lt.innerHTML=`<span class="ll">${name}</span><div ${dirAttr()} lang="${S.lang}">${esc(tr.txt)}</div>`;
-      $lt.style.fontSize=fs+'px';
-    }
-  }
-  const sz=$lens.offsetWidth||300, vw=window.innerWidth, vh=window.innerHeight;
-  let lx=x+24, ly=y-sz-14;
-  if(ly<4) ly=y+28;
-  if(lx+sz>vw-4) lx=x-sz-24;
-  if(lx<4) lx=Math.max(4,(vw-sz)/2);
-  if(ly+sz>vh-4) ly=Math.max(4,vh-sz-4);
-  $lens.style.transform='';
-  $lens.style.left=lx+'px'; $lens.style.top=ly+'px';
-  $lens.classList.add('show');
-}
-window.addEventListener('scroll', ()=>{ if(window._lastPointer!=='mouse') hideLens(); }, {passive:true});
 
 /* =================== ZIEHEN (Aufgabe 1) =================== */
 let drag=null;
@@ -1013,14 +831,12 @@ function placeWord(w, k){
 }
 function zoneAt(x,y){ const el=document.elementFromPoint(x,y); return el && el.closest ? el.closest('[data-drop]') : null; }
 document.addEventListener('pointerdown', e=>{
-  window._lastPointer=e.pointerType;
   const chip=e.target.closest && e.target.closest('.dchip');
   if(chip && !e.target.closest('.case')){
     e.preventDefault();
     drag={w:chip.dataset.w, sx:e.clientX, sy:e.clientY, el:chip, ghost:null, moved:false, over:null};
-    hideLens(); return;
+    return;
   }
-  if(e.pointerType!=='mouse') lensAt(e.target, e.clientX, e.clientY);
 });
 document.addEventListener('pointermove', e=>{
   if(drag){
@@ -1034,7 +850,6 @@ document.addEventListener('pointermove', e=>{
     if(z!==drag.over){ if(drag.over) drag.over.classList.remove('over'); drag.over=z; if(z) z.classList.add('over'); }
     return;
   }
-  if(e.pointerType==='mouse') lensAt(e.target, e.clientX, e.clientY);
 });
 let ignoreClickUntil=0;
 function endDrag(e){
@@ -1051,7 +866,6 @@ function endDrag(e){
 }
 document.addEventListener('pointerup', endDrag);
 document.addEventListener('pointercancel', e=>{ if(drag){ if(drag.ghost) drag.ghost.remove(); drag=null; render(); } });
-document.addEventListener('mouseleave', hideLens);
 
 /* =================== EREIGNISSE =================== */
 document.addEventListener('input', e=>{
@@ -1072,7 +886,6 @@ document.addEventListener('click', e=>{
   }
   const a=b.dataset.act;
   if(a==='lang'){ S.lang=b.dataset.v; save(); render(); }
-  else if(a==='lens'){ S.lensOn=!S.lensOn; save(); render(); }
   else if(a==='begin'){ if(!S.name.trim()){ document.getElementById('nmErr').textContent=t('needName'); return; } S.name=S.name.trim(); S.start=Date.now(); S.page=0; save(); render(); window.scrollTo(0,0); }
   else if(a==='next'){ S.page=Math.min(PAGES.length-1,S.page+1); save(); render(); window.scrollTo(0,0); }
   else if(a==='prev'){ S.page=Math.max(0,S.page-1); save(); render(); window.scrollTo(0,0); }
