@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klassenarbeit: Sachtext und Wortarten – Schuluniform</title>
+<style>
+:root{--blau:#2b4c9b;--blau-hell:#e8eefb;--gruen:#2f8f5b;--gruen-hell:#e5f4ec;--rot:#c0392b;--rot-hell:#fbe9e7;--gelb:#f2b632;--gelb-hell:#fff6dd;--text:#1f2430;--grau:#6b7280;--rand:#d9dde5;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:17px}
+header{background:#fff;border-bottom:1px solid var(--rand);position:sticky;top:0;z-index:20}
+.hi{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hi h1{font-size:16px;margin:0;flex:1;min-width:200px}
+.who{color:var(--grau);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--gelb-hell);color:#8a5a00;border:1px solid #f0d48a}
+select,input,textarea,button{font:inherit}
+.hi select{padding:4px 6px;border:1px solid var(--rand);border-radius:8px;background:#fff}
+.btn{border:1px solid var(--blau);background:var(--blau);color:#fff;border-radius:10px;padding:9px 18px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--blau)}
+.btn.small{padding:4px 10px;font-size:14px;border-radius:8px}
+.btn.warn{background:var(--gruen);border-color:var(--gruen)}
+.btn:disabled{opacity:.45;cursor:default}
+.progress{height:6px;background:#eceff5}
+.progress div{height:100%;background:var(--blau);transition:width .3s}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 110px}
+.card{background:#fff;border:1px solid var(--rand);border-radius:14px;padding:20px;margin-bottom:18px}
+.th{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--text);display:grid;place-items:center;font-weight:700}
+.th .tt{flex:1}
+.pts{flex:none;color:var(--grau);font-size:14px;white-space:nowrap;margin-top:6px}
+.ins{margin:4px 0;font-weight:600}
+.ins-de{margin:0 0 6px;color:var(--grau);font-size:14px}
+.ins[dir=rtl]{text-align:right;font-size:18px}
+.hint{color:var(--grau);font-size:14px}
+.de{direction:ltr;text-align:left}
+input[type=text],input[type=number],textarea{width:100%;padding:8px 10px;border:1px solid #c5cbd6;border-radius:8px;background:#fff}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--blau);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.inline{display:inline-block;width:auto;min-width:70px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lbl{font-weight:600}
+/* Aufgabe 1 */
+.pool{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;padding:16px;border:3px solid #f0a35e;border-radius:16px;background:#fffaf4;margin:12px 0}
+.pool span{font-weight:600;letter-spacing:.5px;padding:2px 6px;border-radius:6px;transition:.2s}
+.pool span.used{opacity:.3;text-decoration:line-through}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cols h3{margin:0 0 6px;text-align:center;font-size:16px;color:#6b2c91}
+.cols input{margin-bottom:6px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--rand);border-radius:10px;padding:6px 10px}
+.wrow b{letter-spacing:.5px}
+.kat{display:flex;gap:4px}
+.kat button{width:36px;height:32px;border-radius:8px;border:1px solid #c5cbd6;background:#fff;cursor:pointer;font-weight:700}
+.kat button.on[data-v=N]{background:#3b6fd8;color:#fff;border-color:#3b6fd8}
+.kat button.on[data-v=A]{background:var(--gruen);color:#fff;border-color:var(--gruen)}
+.kat button.on[data-v=V]{background:var(--rot);color:#fff;border-color:var(--rot)}
+/* Aufgabe 2 */
+.prep{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;border-top:1px solid var(--rand);padding:14px 0}
+.prep svg{width:160px;height:120px;background:#fbfcff;border-radius:10px;border:1px solid #eef0f5}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:30px;align-items:center}
+.chips button{border:none;background:#f1f3f8;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:16px}
+.chips button.u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;background:var(--gelb-hell)}
+/* Text */
+.textbox{border:1px solid var(--rand);border-radius:12px;padding:16px 18px;background:#fffdf8}
+.textbox h3{font-size:22px;margin:0 0 10px}
+.tl{display:grid;grid-template-columns:1fr 34px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.75}
+.tl .nr{text-align:right;color:#b0b5c0;font-size:13px;font-family:system-ui,sans-serif;padding-top:3px}
+.tl .nr.b{color:var(--text);font-weight:700}
+.s.mark{cursor:pointer;border-radius:4px}
+.s.mark:hover{background:#eef3ff}
+.s.sel{background:#ffe79a}
+.tag{display:inline-block;font:700 12px system-ui,sans-serif;background:var(--blau);color:#fff;border-radius:5px;padding:0 5px;margin-right:3px;vertical-align:2px}
+.letters{display:grid;gap:8px;margin:10px 0}
+.letters button{text-align:left;border:2px solid var(--rand);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.letters button.cur{border-color:var(--blau);background:var(--blau-hell)}
+.letters button .ok{float:right;color:var(--gruen);font-weight:700}
+.illu{display:flex;justify-content:center;margin:6px 0 10px}
+.gloss{margin-top:12px;border:1px dashed #b9c4dd;border-radius:10px;padding:10px 14px;background:#f8faff;font-size:15px}
+.gloss summary{cursor:pointer;font-weight:700}
+.gloss table{border-collapse:collapse;margin-top:8px;width:100%}
+.gloss td{padding:3px 8px;border-bottom:1px solid #e6eaf2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* Diagramm */
+.dia{border-top:2px solid #333;border-bottom:2px solid #333;padding:12px 4px;font-family:Arial,sans-serif}
+.dia h4{margin:0}
+.dia .q{margin:2px 0 10px;font-size:15px}
+.bar{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:15px}
+.bar .b{height:20px;background:#333;display:inline-block;vertical-align:middle}
+.bar .v{margin-left:6px;font-weight:700}
+.src{text-align:right;font-size:14px;margin-top:8px}
+.fill{line-height:2.4;font-style:italic}
+.fill input,.fill select{font-style:normal}
+.opt{display:block;border:1px solid var(--rand);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--blau);background:var(--blau-hell)}
+/* Navigation */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--rand);z-index:20}
+.nav .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav .pg{color:var(--grau);font-size:14px}
+/* Start */
+.start{max-width:620px;margin:30px auto}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 20px}
+.langs button{padding:14px;border:2px solid var(--rand);border-radius:12px;background:#fff;cursor:pointer;font-size:18px;font-weight:600}
+.langs button.on{border-color:var(--blau);background:var(--blau-hell)}
+.err{color:var(--rot);font-weight:600}
+/* Ergebnis */
+table.res{width:100%;border-collapse:collapse}
+table.res td,table.res th{padding:7px 8px;border-bottom:1px solid #e6eaf2;text-align:left}
+table.res td.r,table.res th.r{text-align:right;white-space:nowrap}
+.big{font-size:40px;font-weight:800;color:var(--blau)}
+.note{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--blau);color:#fff;font-size:30px;font-weight:800}
+.me{background:var(--gelb-hell);font-weight:700}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(20,25,40,.45);display:grid;place-items:center;z-index:50}
+.modal .box{background:#fff;border-radius:14px;padding:22px;width:min(420px,92vw)}
+@media (max-width:720px){.cols{grid-template-columns:1fr}.prep{grid-template-columns:1fr}.split{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr}.hi h1{font-size:14px}}
+@media print{header,.nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi" id="head"></div>
+  <div class="progress"><div id="prog" style="width:0"></div></div>
+</header>
+<main id="app"></main>
+<div class="nav" id="nav" hidden><div class="in" id="navin"></div></div>
+<div id="modal"></div>
+
+<script>
+/* =========================================================
+   EINSTELLUNGEN – hier Supabase-Daten eintragen
+   (Supabase → Project Settings → API: "Project URL" und
+    "anon public" bzw. "publishable" Key)
+   ========================================================= */
+const CONFIG = {
+  SUPABASE_URL: '',          // z. B. 'https://abcdefgh.supabase.co'
+  SUPABASE_ANON_KEY: '',     // z. B. 'eyJhbGciOi...' oder 'sb_publishable_...'
+  TABELLE: 'rangliste',
+  VIEW: 'rangliste_top',
+  LOESUNGEN_ZEIGEN: false    // true = SuS sehen am Ende, was richtig gewesen wäre
+};
+const CODE_HASH = 754432708;   // Hash des Lehrkraft-Codes (nicht im Klartext)
+const STORE = 'ka-schuluniform-v2';
+const MAX = 75;
+
+/* =================== INHALTE =================== */
+const W1 = {
+  nomen: ['Schuluniform','Pullover','Krawatte','Rock','Hose','Logo','Schulleitung','Kleidung','Gemeinschaft','Marke'],
+  adjektive: ['bequem','teuer','ordentlich','modisch','einheitlich','gerecht','bunt','langweilig','praktisch','schick'],
+  verben: ['tragen','anziehen','entscheiden','vergleichen','bestellen','waschen','diskutieren','kaufen','gehören','unterscheiden']
+};
+const POOL = ['Pullover','bequem','tragen','Schulleitung','modisch','kaufen','Krawatte','gerecht','anziehen','Logo','bunt','waschen','Kleidung','teuer','diskutieren','Rock','praktisch','bestellen','Gemeinschaft','langweilig','vergleichen','Schuluniform','schick','gehören','Hose','ordentlich','entscheiden','Marke','einheitlich','unterscheiden'];
+const KAT_OF = w => W1.nomen.includes(w)?'N':W1.adjektive.includes(w)?'A':'V';
+const caps = w => w.toLocaleUpperCase('de-DE');
+
+const PREPS = [
+  {k:'über', f:['über','überm','übers']},
+  {k:'in', f:['in','im','ins']},
+  {k:'zwischen', f:['zwischen']},
+  {k:'hinter', f:['hinter','hinterm','hinters']},
+  {k:'unter', f:['unter','unterm','unters']},
+  {k:'vor', f:['vor','vorm','vors']},
+  {k:'neben', f:['neben']}
+];
+const PREP_OPTIONS = ['an','hinter','in','neben','über','unter','vor','zwischen','auf'];
+
+const TEXT = {
+  R: { title:'Alle gleich angezogen?', lines:[
+    'In Großbritannien, Japan oder Australien ist es ganz normal: Jeden',
+    'Morgen ziehen die Kinder dort eine Schuluniform an. In Deutschland',
+    'ist das anders. Hier gibt es keine Pflicht, in der Schule eine',
+    'Uniform zu tragen. Trotzdem wird immer wieder darüber diskutiert,',
+    'ob Schuluniformen auch bei uns eine gute Idee wären.',
+    'Einige Schulen in Deutschland haben deshalb „Schulkleidung“',
+    'eingeführt. Unter „Schulkleidung“ versteht man Kleidungsstücke wie',
+    'T-Shirts, Pullover oder Jacken, die alle die gleiche Farbe haben und',
+    'mit dem Logo der Schule bedruckt sind. Anders als bei einer',
+    'strengen Uniform dürfen die Schülerinnen und Schüler Hose, Rock',
+    'und Schuhe meistens selbst aussuchen.',
+    'Befürworter sagen, dass eine einheitliche Kleidung die Gemeinschaft',
+    'stärkt. Wer das gleiche Logo trägt, fühlt sich als Teil der Schule.',
+    'Außerdem gibt es weniger Streit um teure Marken. Kinder, deren',
+    'Eltern wenig Geld haben, werden nicht mehr wegen ihrer Kleidung',
+    'ausgelacht. Viele finden es auch praktisch, morgens nicht lange',
+    'überlegen zu müssen, was sie anziehen sollen.',
+    'Doch es gibt auch Kritik. Manche Jugendliche möchten mit ihrer',
+    'Kleidung zeigen, wer sie sind. Eine Uniform nimmt ihnen diese',
+    'Möglichkeit. Andere befürchten hohe Kosten, denn die Kleidung muss',
+    'oft extra bestellt werden. Ob Schulkleidung eingeführt wird,',
+    'entscheiden deshalb meistens Schulleitung, Eltern und Schüler',
+    'gemeinsam.'],
+    sect:[[1,5],[6,11],[12,17],[18,23]],
+    a4:{a:['Hier gibt es keine Pflicht'], b:['weniger Streit um teure Marken'], c:['Anders als bei einer'], d:['Eine Uniform nimmt ihnen','Manche Jugendliche möchten']}
+  },
+  F: { title:'Alle gleich angezogen?', lines:[
+    'In vielen Ländern tragen Kinder in der Schule eine Uniform.',
+    'Zum Beispiel in Großbritannien und in Japan.',
+    'In Deutschland muss man keine Uniform tragen.',
+    'Aber viele Menschen sprechen darüber.',
+    'Einige Schulen in Deutschland haben Schulkleidung.',
+    'Schulkleidung sind zum Beispiel T-Shirts oder Pullover.',
+    'Sie haben alle die gleiche Farbe und das Logo der Schule.',
+    'Hose, Rock und Schuhe darf man meistens selbst aussuchen.',
+    'Viele Menschen finden Schulkleidung gut.',
+    'Alle sehen gleich aus. Das ist gut für die Gemeinschaft.',
+    'Es gibt weniger Streit um teure Marken.',
+    'Niemand wird wegen seiner Kleidung ausgelacht.',
+    'Manche Menschen finden Schulkleidung nicht gut.',
+    'Jugendliche wollen mit ihrer Kleidung zeigen, wer sie sind.',
+    'Die Kleidung kostet auch Geld.',
+    'Deshalb entscheiden Schule, Eltern und Schüler zusammen.'],
+    sect:[[1,4],[5,8],[9,12],[13,16]],
+    a4:{a:['In Deutschland muss man keine'], b:['weniger Streit um teure Marken'], c:['Hose, Rock und Schuhe'], d:['zeigen, wer sie sind']}
+  }
+};
+const STATEMENTS = {
+  a:'In Deutschland muss man in der Schule keine Uniform tragen.',
+  b:'Mit Schulkleidung gibt es weniger Streit wegen teurer Markenkleidung.',
+  c:'Hose, Rock und Schuhe dürfen die Schülerinnen und Schüler oft selbst auswählen.',
+  d:'Manche Jugendliche wollen mit ihrer Kleidung ihre Persönlichkeit zeigen.'
+};
+const A6F = {
+  a:{q:'Warum gibt es mit Schulkleidung weniger Streit?', o:[
+    'Es gibt weniger Streit, weil es keine Hausaufgaben mehr gibt.',
+    'Es gibt weniger Streit, weil alle das Gleiche tragen und teure Marken nicht mehr wichtig sind.',
+    'Es gibt weniger Streit, weil die Schule größer ist.']},
+  b:{q:'Warum finden manche Jugendliche eine Uniform nicht gut?', o:[
+    'Manche finden eine Uniform nicht gut, weil Uniformen immer bunt sind.',
+    'Manche finden eine Uniform nicht gut, weil sie lieber in Japan wohnen.',
+    'Manche finden eine Uniform nicht gut, weil sie mit ihrer Kleidung zeigen wollen, wer sie sind.']}
+};
+const A8F = ['Das Wetter in Japan','Nachteile – und wer entscheidet?','Was ist Schulkleidung?','Wilde Tiere im Wald','Vorteile von Schulkleidung','Schuluniformen in anderen Ländern und in Deutschland'];
+const UMFRAGE = [['Ja, auf jeden Fall',95],['Eher ja',120],['Eher nein',135],['Nein, auf keinen Fall',110],['Ist mir egal',40]];
+const A9F = {
+  thema:['Handys in der Schule','Schuluniformen','Haustiere'],
+  quelle:['Tageszeitung','Schülerzeitung „Pausenhof“','Fernsehsendung'],
+  jahr:['2005','2015','2025'],
+  anzahl:['50','500','5000'],
+  alter:['6 bis 8','12 bis 14','18 bis 20']
+};
+const A10F = {a:['sagen „Ja, auf jeden Fall“.','sagen „Eher ja“.','sagen „Eher nein“.','sagen „Ist mir egal“.'], b:['40','95','135']};
+const A11F_START = ['Ich finde Schuluniformen ','Ein Vorteil ist, dass ','Ein Nachteil ist, dass ','Außerdem '];
+
+const GLOSSAR = [
+  ['die Schuluniform','school uniform','الزي المدرسي','школьная форма'],
+  ['die Pflicht','obligation, duty','إلزام، واجب','обязанность'],
+  ['die Schulkleidung','school clothing','الملابس المدرسية','школьная одежда'],
+  ['das Kleidungsstück','piece of clothing','قطعة ملابس','предмет одежды'],
+  ['das Logo / bedruckt','logo / printed','الشعار / مطبوع','логотип / с принтом'],
+  ['aussuchen','to choose','يختار','выбирать'],
+  ['einheitlich','the same for everyone','موحّد','единый, одинаковый'],
+  ['der Befürworter','supporter','المؤيّد','сторонник'],
+  ['die Gemeinschaft','community','الجماعة، المجتمع','сообщество, коллектив'],
+  ['der Streit','argument, fight','الخلاف، الشجار','ссора, спор'],
+  ['die Marke','brand','الماركة','бренд, марка'],
+  ['auslachen','to laugh at someone','يسخر من','высмеивать'],
+  ['die Kritik','criticism','النقد','критика'],
+  ['die Kosten','costs','التكاليف','расходы'],
+  ['die Schulleitung','school management','إدارة المدرسة','администрация школы'],
+  ['die Umfrage','survey','استطلاع رأي','опрос'],
+  ['die Präposition','preposition','حرف الجر','предлог'],
+  ['die Kiste','box','الصندوق','ящик']
+];
+
+/* =================== ÜBERSETZUNGEN =================== */
+const LANGS = [['de','Deutsch'],['en','English'],['ar','العربية'],['ru','Русский']];
+const I18N = {
+de:{
+ appTitle:'Klassenarbeit: Sachtext und Wortarten – Thema Schuluniform',
+ chooseLang:'Wähle deine Sprache für die Aufgabenstellungen:', langNote:'',
+ nameLabel:'Dein Name (Vor- und Nachname):', start:'Los geht’s', needName:'Bitte gib deinen Namen ein.',
+ next:'Weiter', prev:'Zurück', submit:'Arbeit abgeben',
+ confirmSubmit:'Möchtest du die Arbeit wirklich abgeben? Danach kannst du nichts mehr ändern.', yes:'Ja, abgeben', cancel:'Abbrechen',
+ task:'Aufgabe', page:'Seite', result:'Dein Ergebnis', total:'Gesamt', grade:'Note', points:'Punkte',
+ ranking:'Rangliste', rank:'Platz', refresh:'Aktualisieren', noDb:'Die Rangliste ist noch nicht eingerichtet.',
+ loading:'Lade Rangliste …', sent:'Dein Ergebnis wurde gespeichert.', sendErr:'Speichern hat nicht geklappt.', retry:'Nochmal senden',
+ glossary:'Wörterhilfe', showText:'Text lesen', autosave:'Deine Antworten werden automatisch gespeichert.',
+ underline:'Klicke auf ein Wort, um es zu unterstreichen:', choose:'– bitte wählen –',
+ example:'Beispiel', prepL:'Präposition', satzL:'Satz', nouns:'Nomen', adjectives:'Adjektive', verbs:'Verben', answerDe:'',
+ a1:'Erkenne die Wortarten. Schreibe jedes Wort in die richtige Spalte: Nomen, Adjektive, Verben. Die Wörter stehen in GROSSBUCHSTABEN – achte beim Abschreiben auf die richtige Groß- und Kleinschreibung!',
+ a1f:'Klicke bei jedem Wort an, welche Wortart es ist: N = Nomen, A = Adjektiv, V = Verb.',
+ a1fb:'Schreibe die 10 Nomen richtig ab. Denk daran: Nomen schreibt man groß!',
+ a2:'Welche Präpositionen sind hier dargestellt? Schreibe zu jedem Bild die Präposition und einen passenden Satz. Klicke dann im Satz auf die Präposition, um sie zu unterstreichen.',
+ a2f:'Wähle zu jedem Bild die passende Präposition. Schreibe den Satz zu Ende. Klicke dann auf die Präposition, um sie zu unterstreichen.',
+ a3:'Verschaffe dir zuerst einen Überblick: Lies die Überschrift und schau dir das Bild an. Notiere: Was könnte in dem Text stehen?',
+ a3b:'Lies nun den ganzen Text.',
+ a4:'Wo stehen die Informationen a–d? Wähle zuerst einen Buchstaben. Klicke dann auf den passenden Satz im Text.',
+ a5:'Ergänze die Erklärung des Wortes „Schulkleidung“ aus dem Text.',
+ a6:'Beantworte die Fragen. Ergänze die Satzanfänge.', a6f:'Beantworte die Fragen. Wähle die richtige Antwort.',
+ a7:'Teile den Text in vier Abschnitte. Schreibe auf, von welcher Zeile bis zu welcher Zeile jeder Abschnitt geht.',
+ a8:'Finde Überschriften für die vier Abschnitte.', a8f:'Wähle für jeden Abschnitt die passende Überschrift.',
+ a9:'Schau dir das Diagramm an. Ergänze die Sätze.', a9f:'Schau dir das Diagramm an. Wähle die passenden Wörter.',
+ a10:'Beantworte die Fragen zum Diagramm.', a10f:'Beantworte die Fragen zum Diagramm. Wähle die richtige Antwort.',
+ a11:'Was denkst du über Schuluniformen? Schreibe einen kleinen Text über deine Meinung. Schreibe mindestens 4 Sätze. Achte auf die Rechtschreibung!',
+ a11f:'Was denkst du über Schuluniformen? Ergänze die vier Satzanfänge. Achte auf die Rechtschreibung!'
+},
+en:{
+ appTitle:'Class test: Informational text and parts of speech – topic: school uniforms',
+ chooseLang:'Choose your language for the instructions:', langNote:'The instructions are translated. Your answers must be in German.',
+ nameLabel:'Your name (first and last name):', start:'Start', needName:'Please enter your name.',
+ next:'Next', prev:'Back', submit:'Hand in',
+ confirmSubmit:'Do you really want to hand in your test? You cannot change anything afterwards.', yes:'Yes, hand in', cancel:'Cancel',
+ task:'Task', page:'Page', result:'Your result', total:'Total', grade:'Grade', points:'points',
+ ranking:'Ranking', rank:'Rank', refresh:'Refresh', noDb:'The ranking is not set up yet.',
+ loading:'Loading ranking …', sent:'Your result has been saved.', sendErr:'Saving failed.', retry:'Send again',
+ glossary:'Word help', showText:'Read the text', autosave:'Your answers are saved automatically.',
+ underline:'Click a word to underline it:', choose:'– please choose –',
+ example:'Example', prepL:'Preposition', satzL:'Sentence', nouns:'nouns', adjectives:'adjectives', verbs:'verbs', answerDe:'Answer in German.',
+ a1:'Identify the parts of speech. Write each word in the correct column: nouns, adjectives, verbs. The words are written in CAPITAL LETTERS – when you copy them, use correct capital and small letters!',
+ a1f:'For each word, click which part of speech it is: N = noun, A = adjective, V = verb.',
+ a1fb:'Copy the 10 nouns correctly. Remember: in German, nouns start with a capital letter!',
+ a2:'Which prepositions are shown here? For each picture, write the preposition and a matching sentence. Then click the preposition in your sentence to underline it.',
+ a2f:'Choose the matching preposition for each picture. Finish the sentence. Then click the preposition to underline it.',
+ a3:'First get an overview: read the headline and look at the picture. Write down: What could the text be about?',
+ a3b:'Now read the whole text.',
+ a4:'Where can you find the information a–d? First choose a letter. Then click the matching sentence in the text.',
+ a5:'Complete the explanation of the word “Schulkleidung” (school clothing) from the text.',
+ a6:'Answer the questions. Complete the sentence beginnings.', a6f:'Answer the questions. Choose the correct answer.',
+ a7:'Divide the text into four sections. Write down from which line to which line each section goes.',
+ a8:'Find headings for the four sections.', a8f:'Choose the matching heading for each section.',
+ a9:'Look at the chart. Complete the sentences.', a9f:'Look at the chart. Choose the matching words.',
+ a10:'Answer the questions about the chart.', a10f:'Answer the questions about the chart. Choose the correct answer.',
+ a11:'What do you think about school uniforms? Write a short text about your opinion. Write at least 4 sentences. Pay attention to spelling!',
+ a11f:'What do you think about school uniforms? Complete the four sentence beginnings. Pay attention to spelling!'
+},
+ar:{
+ appTitle:'اختبار: نص معلوماتي وأقسام الكلام – الموضوع: الزي المدرسي',
+ chooseLang:'اختر لغتك لتعليمات المهام:', langNote:'التعليمات مترجمة. يجب أن تكون إجاباتك باللغة الألمانية.',
+ nameLabel:'اسمك (الاسم الأول واسم العائلة):', start:'ابدأ', needName:'من فضلك اكتب اسمك.',
+ next:'التالي', prev:'السابق', submit:'تسليم الاختبار',
+ confirmSubmit:'هل تريد حقًا تسليم الاختبار؟ لن تستطيع تغيير أي شيء بعد ذلك.', yes:'نعم، سلّم', cancel:'إلغاء',
+ task:'المهمة', page:'الصفحة', result:'نتيجتك', total:'المجموع', grade:'العلامة', points:'نقاط',
+ ranking:'الترتيب', rank:'المركز', refresh:'تحديث', noDb:'لم يتم إعداد الترتيب بعد.',
+ loading:'جارٍ تحميل الترتيب …', sent:'تم حفظ نتيجتك.', sendErr:'فشل الحفظ.', retry:'أرسل مرة أخرى',
+ glossary:'مساعدة في الكلمات', showText:'اقرأ النص', autosave:'يتم حفظ إجاباتك تلقائيًا.',
+ underline:'انقر على كلمة لوضع خط تحتها:', choose:'– اختر –',
+ example:'مثال', prepL:'حرف الجر', satzL:'الجملة', nouns:'أسماء', adjectives:'صفات', verbs:'أفعال', answerDe:'أجب باللغة الألمانية.',
+ a1:'تعرّف على أقسام الكلام. اكتب كل كلمة في العمود الصحيح: أسماء، صفات، أفعال. الكلمات مكتوبة بحروف كبيرة – عند النسخ انتبه إلى الحروف الكبيرة والصغيرة الصحيحة!',
+ a1f:'لكل كلمة، انقر على نوعها: N = اسم، A = صفة، V = فعل.',
+ a1fb:'انسخ الأسماء العشرة بشكل صحيح. تذكّر: الأسماء في الألمانية تبدأ بحرف كبير!',
+ a2:'ما هي حروف الجر الموضّحة هنا؟ اكتب لكل صورة حرف الجر وجملة مناسبة. ثم انقر على حرف الجر في جملتك لوضع خط تحته.',
+ a2f:'اختر لكل صورة حرف الجر المناسب. أكمل الجملة. ثم انقر على حرف الجر لوضع خط تحته.',
+ a3:'أولًا خذ فكرة عامة: اقرأ العنوان وانظر إلى الصورة. اكتب: ماذا يمكن أن يكون في النص؟',
+ a3b:'اقرأ الآن النص كاملًا.',
+ a4:'أين توجد المعلومات a–d؟ اختر حرفًا أولًا. ثم انقر على الجملة المناسبة في النص.',
+ a5:'أكمل شرح كلمة „Schulkleidung“ (الملابس المدرسية) من النص.',
+ a6:'أجب عن الأسئلة. أكمل بدايات الجمل.', a6f:'أجب عن الأسئلة. اختر الإجابة الصحيحة.',
+ a7:'قسّم النص إلى أربع فقرات. اكتب من أي سطر إلى أي سطر تمتد كل فقرة.',
+ a8:'اكتب عناوين للفقرات الأربع.', a8f:'اختر لكل فقرة العنوان المناسب.',
+ a9:'انظر إلى الرسم البياني. أكمل الجمل.', a9f:'انظر إلى الرسم البياني. اختر الكلمات المناسبة.',
+ a10:'أجب عن الأسئلة حول الرسم البياني.', a10f:'أجب عن الأسئلة حول الرسم البياني. اختر الإجابة الصحيحة.',
+ a11:'ما رأيك في الزي المدرسي؟ اكتب نصًا قصيرًا عن رأيك. اكتب 4 جمل على الأقل. انتبه إلى الإملاء!',
+ a11f:'ما رأيك في الزي المدرسي؟ أكمل بدايات الجمل الأربع. انتبه إلى الإملاء!'
+},
+ru:{
+ appTitle:'Контрольная работа: информационный текст и части речи – тема: школьная форма',
+ chooseLang:'Выбери язык для заданий:', langNote:'Задания переведены. Отвечай на немецком языке.',
+ nameLabel:'Твоё имя (имя и фамилия):', start:'Начать', needName:'Пожалуйста, введи своё имя.',
+ next:'Дальше', prev:'Назад', submit:'Сдать работу',
+ confirmSubmit:'Ты точно хочешь сдать работу? Потом ничего нельзя будет изменить.', yes:'Да, сдать', cancel:'Отмена',
+ task:'Задание', page:'Страница', result:'Твой результат', total:'Итого', grade:'Оценка', points:'баллов',
+ ranking:'Рейтинг', rank:'Место', refresh:'Обновить', noDb:'Рейтинг ещё не настроен.',
+ loading:'Загрузка рейтинга …', sent:'Твой результат сохранён.', sendErr:'Не удалось сохранить.', retry:'Отправить ещё раз',
+ glossary:'Словарик', showText:'Читать текст', autosave:'Твои ответы сохраняются автоматически.',
+ underline:'Нажми на слово, чтобы подчеркнуть его:', choose:'– выбери –',
+ example:'Пример', prepL:'Предлог', satzL:'Предложение', nouns:'существительные', adjectives:'прилагательные', verbs:'глаголы', answerDe:'Отвечай на немецком.',
+ a1:'Определи части речи. Запиши каждое слово в правильную колонку: существительные, прилагательные, глаголы. Слова написаны ЗАГЛАВНЫМИ БУКВАМИ – при переписывании следи за большими и маленькими буквами!',
+ a1f:'Для каждого слова нажми, какая это часть речи: N = существительное, A = прилагательное, V = глагол.',
+ a1fb:'Перепиши правильно 10 существительных. Помни: в немецком существительные пишутся с большой буквы!',
+ a2:'Какие предлоги здесь изображены? К каждой картинке напиши предлог и подходящее предложение. Потом нажми на предлог в предложении, чтобы подчеркнуть его.',
+ a2f:'Выбери к каждой картинке подходящий предлог. Допиши предложение. Потом нажми на предлог, чтобы подчеркнуть его.',
+ a3:'Сначала составь общее представление: прочитай заголовок и посмотри на картинку. Запиши: о чём может быть текст?',
+ a3b:'Теперь прочитай весь текст.',
+ a4:'Где находится информация a–d? Сначала выбери букву. Потом нажми на подходящее предложение в тексте.',
+ a5:'Дополни объяснение слова «Schulkleidung» (школьная одежда) из текста.',
+ a6:'Ответь на вопросы. Дополни начала предложений.', a6f:'Ответь на вопросы. Выбери правильный ответ.',
+ a7:'Раздели текст на четыре части. Запиши, с какой по какую строку идёт каждая часть.',
+ a8:'Придумай заголовки для четырёх частей.', a8f:'Выбери для каждой части подходящий заголовок.',
+ a9:'Посмотри на диаграмму. Дополни предложения.', a9f:'Посмотри на диаграмму. Выбери подходящие слова.',
+ a10:'Ответь на вопросы по диаграмме.', a10f:'Ответь на вопросы по диаграмме. Выбери правильный ответ.',
+ a11:'Что ты думаешь о школьной форме? Напиши небольшой текст о своём мнении. Напиши не меньше 4 предложений. Следи за орфографией!',
+ a11f:'Что ты думаешь о школьной форме? Дополни четыре начала предложений. Следи за орфографией!'
+}};
+
+/* =================== ZUSTAND =================== */
+function fresh(){
+  return {lang:'de', niveau:'R', name:'', start:null, end:null, page:0, submitted:false, sent:false, result:null, a3shown:false,
+    a1:{nomen:Array(10).fill(''), adjektive:Array(10).fill(''), verben:Array(10).fill('')},
+    a1f:{kat:{}, nomen:Array(10).fill('')},
+    a2:{prep:Array(7).fill(''), satz:Array(7).fill(''), unter:Array(7).fill('')},
+    a3:'', a4:{cur:'a',a:null,b:null,c:null,d:null}, a4f:{cur:'a',a:null,b:null,c:null,d:null},
+    a5:'', a6:{a:'',b:''}, a6f:{a:'',b:''}, a7:Array(8).fill(''), a8:Array(4).fill(''), a8f:Array(4).fill(''),
+    a9:{thema:'',quelle:'',jahr:'',anzahl:'',alter:''}, a10:{a:'',b:''}, a10f:{a:'',b:''},
+    a11:'', a11f:A11F_START.slice()};
+}
+function load(){ try{ const s=JSON.parse(localStorage.getItem(STORE)); return s && s.a1 ? Object.assign(fresh(), s) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+let S = load() || fresh();
+
+function setPath(path, val){ const p=path.split('.'); let o=S; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=val; }
+function getPath(path){ return path.split('.').reduce((o,k)=>o==null?o:o[k], S); }
+
+/* =================== HILFSFUNKTIONEN =================== */
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t = k => (I18N[S.lang] && I18N[S.lang][k] != null) ? I18N[S.lang][k] : I18N.de[k];
+const dirAttr = () => S.lang==='ar' ? 'dir="rtl"' : '';
+const F = () => S.niveau==='F';
+const nz = s => (s||'').toString().trim().toLowerCase().replace(/\s+/g,' ');
+const words = s => (s||'').trim().split(/\s+/).filter(Boolean);
+const clean = w => w.replace(/[^\p{L}\p{N}-]/gu,'');
+function hash(s){ let h=5381; for(const c of s) h=((h<<5)+h+c.charCodeAt(0))>>>0; return h; }
+
+function ins(key){
+  const de = I18N.de[key];
+  if(S.lang==='de') return `<p class="ins">${de}</p>`;
+  return `<p class="ins" ${dirAttr()} lang="${S.lang}">${t(key)} ${t('answerDe')}</p><p class="ins-de" lang="de">DE: ${de}</p>`;
+}
+function head(nr, key, pts){
+  return `<div class="th"><div class="num">${nr}</div><div class="tt">${ins(key)}</div><div class="pts">__ / ${pts} P.</div></div>`;
+}
+function inp(k, attrs=''){ return `<input type="text" data-k="${k}" value="${esc(getPath(k))}" autocomplete="off" spellcheck="false" ${attrs}>`; }
+function sel(k, opts){ const v=getPath(k); return `<select data-k="${k}"><option value="">${esc(t('choose'))}</option>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`; }
+function radios(k, opts){ const v=getPath(k); return opts.map(o=>`<label class="opt de"><input type="radio" name="${k}" data-k="${k}" value="${esc(o)}" ${o===v?'checked':''}> ${esc(o)}</label>`).join(''); }
+
+/* =================== BILDER (SVG) =================== */
+function cube(x,y,w,h,d=12){
+  return `<g stroke="#b9894a" stroke-width="1.2" stroke-linejoin="round"><polygon points="${x},${y} ${x+d},${y-d} ${x+w+d},${y-d} ${x+w},${y}" fill="#f8dcae"/><polygon points="${x+w},${y} ${x+w+d},${y-d} ${x+w+d},${y+h-d} ${x+w},${y+h}" fill="#e3b475"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f3c98b"/></g>`;
+}
+function pulli(cx,cy,s=1){
+  return `<g transform="translate(${cx},${cy}) scale(${s})"><path d="M-12,-16 L-5,-19 Q0,-13 5,-19 L12,-16 L23,-5 L16,2 L12,-3 L12,18 L-12,18 L-12,-3 L-16,2 L-23,-5 Z" fill="#2b4c9b" stroke="#1b336d" stroke-width="1.2" stroke-linejoin="round"/><path d="M-5,-19 Q0,-12 5,-19" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-5" cy="-6" r="3.2" fill="#f2b632"/></g>`;
+}
+const svg = inner => `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+const PICS = {
+  auf:     ()=>svg(cube(48,62,60,46)+pulli(82,38,1)),
+  über:    ()=>svg(cube(48,72,60,38)+pulli(82,24,.9)+'<path d="M52,20 h12 M50,28 h10 M108,22 h12" stroke="#9aa5c4" stroke-width="2" stroke-linecap="round"/>'),
+  in:      ()=>svg(cube(38,28,80,80)+'<rect x="50" y="40" width="56" height="56" rx="3" fill="#5a4630"/>'+pulli(78,70,1)),
+  zwischen:()=>svg(cube(8,52,36,56,10)+cube(110,52,36,56,10)+pulli(78,82,1)),
+  hinter:  ()=>svg(pulli(80,40,1)+cube(36,48,84,62)),
+  unter:   ()=>svg(cube(46,26,64,26)+pulli(80,88,1.1)+'<ellipse cx="80" cy="112" rx="26" ry="3" fill="#e5e8ef"/>'),
+  vor:     ()=>svg(cube(36,26,84,72)+pulli(80,84,1.1)),
+  neben:   ()=>svg(cube(16,46,60,62)+pulli(122,84,1.1))
+};
+function kid(x,skin,hair){
+  return `<g transform="translate(${x},0)"><rect x="-11" y="104" width="9" height="30" rx="2" fill="#3a3f4b"/><rect x="2" y="104" width="9" height="30" rx="2" fill="#3a3f4b"/>${pulli(0,78,1.45)}<circle cx="0" cy="36" r="14" fill="${skin}"/><path d="M-15,36 Q-14,17 0,19 Q14,17 15,36 Q10,26 0,27 Q-10,26 -15,36Z" fill="${hair}"/><circle cx="-5" cy="37" r="1.6" fill="#222"/><circle cx="5" cy="37" r="1.6" fill="#222"/><path d="M-4,43 Q0,46 4,43" stroke="#222" fill="none" stroke-width="1.3"/></g>`;
+}
+const ILLU = `<svg viewBox="0 0 240 140" width="300" role="img" aria-label="Drei Kinder in gleicher Schulkleidung">${kid(55,'#f1c9a5','#6b4423')}${kid(120,'#8d5a3b','#1d1d1d')}${kid(185,'#f6d7b8','#d9a441')}</svg>`;
+
+/* =================== TEXT =================== */
+function buildText(lv){
+  const src = TEXT[lv]; const lines=[]; const sents=[]; let sid=0;
+  src.lines.forEach(line=>{
+    const segs=[]; let buf='';
+    for(let i=0;i<line.length;i++){
+      const c=line[i]; buf+=c;
+      if('.!?'.includes(c) && (i===line.length-1 || line[i+1]===' ')){
+        segs.push([sid,buf]); sents[sid]=(sents[sid]||'')+buf+' '; sid++; buf='';
+      }
+    }
+    if(buf.trim()){ segs.push([sid,buf]); sents[sid]=(sents[sid]||'')+buf+' '; }
+    lines.push(segs);
+  });
+  return {lines, sents:sents.map(s=>s.replace(/\s+/g,' ').trim())};
+}
+function solSid(lv, letter){
+  const {sents} = buildText(lv);
+  return TEXT[lv].a4[letter].map(sub=>sents.findIndex(s=>s.includes(sub)));
+}
+function textHTML(mark){
+  const lv=S.niveau, {lines}=buildText(lv), st=F()?S.a4f:S.a4;
+  const tagsOf = sid => ['a','b','c','d'].filter(l=>st[l]===sid);
+  const shown = new Set();
+  let html = `<div class="textbox de" lang="de"><h3>${TEXT[lv].title}</h3>`;
+  lines.forEach((segs,i)=>{
+    const n=i+1;
+    html += `<div class="tl"><div>${segs.map(([sid,txt])=>{
+      const tg = tagsOf(sid); let pre='';
+      if(mark && tg.length && !shown.has(sid)){ shown.add(sid); pre = tg.map(l=>`<span class="tag">${l}</span>`).join(''); }
+      return `<span class="s${mark?' mark':''}${mark&&tg.length?' sel':''}" ${mark?`data-act="sent" data-s="${sid}"`:''}>${pre}${esc(txt)}</span>`;
+    }).join('')}</div><div class="nr${n%5===0?' b':''}">${n}</div></div>`;
+  });
+  html += `</div>`;
+  if(S.lang!=='de'){
+    const li = {en:1,ar:2,ru:3}[S.lang];
+    html += `<details class="gloss" open><summary ${dirAttr()}>${t('glossary')}</summary><table>${GLOSSAR.map(g=>`<tr><td class="de" lang="de"><b>${g[0]}</b></td><td ${dirAttr()} lang="${S.lang}">${g[li]}</td></tr>`).join('')}</table></details>`;
+  }
+  return html;
+}
+
+/* =================== SEITEN =================== */
+function pA1(){
+  if(F()){
+    const all=[...POOL];
+    return `<div class="card">${head(1,'a1f',15)}
+      <div class="wl de">${all.map(w=>`<div class="wrow"><b>${caps(w)}</b><div class="kat">${['N','A','V'].map(v=>`<button data-act="kat" data-w="${w}" data-v="${v}" class="${S.a1f.kat[w]===v?'on':''}">${v}</button>`).join('')}</div></div>`).join('')}</div></div>
+      <div class="card">${head('1b','a1fb',15)}
+      <div class="cols" style="grid-template-columns:repeat(2,1fr)">${[0,1].map(c=>`<div>${[0,1,2,3,4].map(r=>inp(`a1f.nomen.${c*5+r}`)).join('')}</div>`).join('')}</div></div>`;
+  }
+  return `<div class="card">${head(1,'a1',30)}
+    <div class="pool de" id="pool">${POOL.map(w=>`<span data-w="${w.toLowerCase()}">${caps(w)}</span>`).join('')}</div>
+    <div class="cols de">
+      ${[['nomen','nouns'],['adjektive','adjectives'],['verben','verbs']].map(([c,k])=>`<div><h3>${I18N.de[k]}${S.lang!=='de'?` <span class="hint" ${dirAttr()}>(${t(k)})</span>`:''}</h3>${Array.from({length:10},(_,i)=>inp(`a1.${c}.${i}`)).join('')}</div>`).join('')}
+    </div><p class="hint" style="text-align:right">15 P. + 15 P. (R)</p></div>`;
+}
+function updatePool(){
+  const pool=document.getElementById('pool'); if(!pool) return;
+  const used=new Set([...S.a1.nomen,...S.a1.adjektive,...S.a1.verben].map(nz));
+  pool.querySelectorAll('span').forEach(s=>s.classList.toggle('used', used.has(s.dataset.w)));
+}
+function chipsHTML(i){
+  const toks=words(S.a2.satz[i]);
+  if(!toks.length) return '';
+  const u=S.a2.unter[i];
+  let marked=false;
+  return toks.map(tk=>{ const c=clean(tk); const on=!marked && u && c===u; if(on) marked=true;
+    return `<button data-act="unter" data-i="${i}" data-w="${esc(c)}" class="${on?'u':''}">${esc(tk)}</button>`; }).join('');
+}
+function updateChips(i){ const el=document.getElementById('chips-'+i); if(el) el.innerHTML=chipsHTML(i); }
+function pA2(){
+  let h=`<div class="card">${head(2,F()?'a2f':'a2',14)}
+    <div class="prep"><div>${PICS.auf()}</div><div class="de"><span class="hint">${esc(t('example'))}:</span><br>Der Pulli liegt <u>auf</u> der Kiste.</div></div>`;
+  PREPS.forEach((p,i)=>{
+    if(F() && !S.a2.satz[i]) S.a2.satz[i]='Der Pulli ';
+    h+=`<div class="prep"><div>${PICS[p.k]()}</div><div class="de">
+      <div class="row"><span class="lbl">${I18N.de.prepL}:</span>${F()?sel(`a2.prep.${i}`,PREP_OPTIONS):inp(`a2.prep.${i}`,'class="inline" style="width:140px"')}</div>
+      <div class="row" style="flex-wrap:nowrap"><span class="lbl">${I18N.de.satzL}:</span>${inp(`a2.satz.${i}`)}</div>
+      <div class="hint" ${dirAttr()}>${esc(t('underline'))}</div><div class="chips" id="chips-${i}">${chipsHTML(i)}</div>
+    </div></div>`;
+  });
+  return h+`<p class="hint" style="text-align:right">7 P. + 7 P.</p></div>`;
+}
+function pA3(){
+  return `<div class="card">${head(3,'a3',1)}
+    <div class="textbox de" style="text-align:center"><h3>${TEXT[S.niveau].title}</h3><div class="illu">${ILLU}</div></div>
+    <div style="margin-top:12px">${inp('a3','placeholder="Ich denke, in dem Text geht es um …"')}</div>
+    ${S.a3shown?`<div style="margin-top:18px">${ins('a3b')}${textHTML(false)}</div>`:`<p style="margin-top:14px"><button class="btn ghost" data-act="showtext">${esc(t('showText'))}</button></p>`}
+  </div>`;
+}
+function pA4(){
+  const st=F()?S.a4f:S.a4, base=F()?'a4f':'a4';
+  return `<div class="card">${head(4,'a4',4)}
+    <div class="letters de">${['a','b','c','d'].map(l=>`<button data-act="a4cur" data-v="${l}" class="${st.cur===l?'cur':''}"><b>${l}.</b> ${STATEMENTS[l]}${st[l]!=null?'<span class="ok">✓</span>':''}</button>`).join('')}</div>
+    ${textHTML(true)}</div>`;
+}
+function pA56(){
+  const a6 = F()
+    ? `<p class="de"><b>a.</b> ${A6F.a.q}</p>${radios('a6f.a',A6F.a.o)}<p class="de"><b>b.</b> ${A6F.b.q}</p>${radios('a6f.b',A6F.b.o)}`
+    : `<div class="de"><p><b>a.</b> Warum gibt es mit Schulkleidung weniger Streit?</p><p><i>Mit Schulkleidung gibt es weniger Streit, weil …</i></p>${inp('a6.a')}
+       <p><b>b.</b> Warum finden manche Jugendliche eine Uniform nicht gut?</p><p><i>Manche Jugendliche finden eine Uniform nicht gut, weil …</i></p>${inp('a6.b')}</div>`;
+  return `<div class="split"><div>${textHTML(false)}</div><div>
+    <div class="card">${head(5,'a5',1)}<p class="de"><i>Unter „Schulkleidung“ versteht man Kleidungsstücke wie …</i></p>${inp('a5')}</div>
+    <div class="card">${head(6,F()?'a6f':'a6',2)}${a6}</div></div></div>`;
+}
+function pA78(){
+  const a8 = [0,1,2,3].map(i=>`<div class="row de"><span class="lbl">Abschnitt ${i+1}:</span>${F()?sel(`a8f.${i}`,A8F):`<div style="flex:1">${inp(`a8.${i}`)}</div>`}</div>`).join('');
+  return `<div class="split"><div>${textHTML(false)}</div><div>
+    <div class="card">${head(7,'a7',4)}${[0,1,2,3].map(i=>`<div class="row de"><span class="lbl">Abschnitt ${i+1}:</span> Zeile <input type="number" min="1" max="30" class="inline" style="width:70px" data-k="a7.${2*i}" value="${esc(S.a7[2*i])}"> bis Zeile <input type="number" min="1" max="30" class="inline" style="width:70px" data-k="a7.${2*i+1}" value="${esc(S.a7[2*i+1])}"></div>`).join('')}</div>
+    <div class="card">${head(8,F()?'a8f':'a8',4)}${a8}</div></div></div>`;
+}
+function diagram(){
+  const max=Math.max(...UMFRAGE.map(u=>u[1]));
+  return `<div class="dia de" lang="de"><h4>Schuluniform an unserer Schule? (12- bis 14-Jährige)</h4>
+    <p class="q">„Sollte es an deiner Schule eine Schuluniform geben?“</p>
+    <p class="q">Von 500 befragten Schülerinnen und Schülern haben geantwortet:</p>
+    ${UMFRAGE.map(([l,v])=>`<div class="bar"><span>${l}</span><span><span class="b" style="width:${Math.round(v/max*70)}%"></span><span class="v">${v}</span></span></div>`).join('')}
+    <div class="src">Quelle: Schülerzeitung „Pausenhof“, 2025 <span class="hint">(Beispieldaten)</span></div></div>`;
+}
+function pA910(){
+  const f = (k,w='180px') => F() ? sel(`a9.${k}`,A9F[k]) : `<input type="text" class="inline" style="width:${w}" data-k="a9.${k}" value="${esc(S.a9[k])}" autocomplete="off">`;
+  const a10 = F()
+    ? `<p class="de"><b>a.</b> Was antworten die meisten Befragten?</p><p class="de"><i>Die meisten Befragten …</i></p>${radios('a10f.a',A10F.a)}
+       <p class="de"><b>b.</b> Wie vielen Befragten ist das Thema egal?</p>${radios('a10f.b',A10F.b)}`
+    : `<div class="de"><p><b>a.</b> Was antworten die meisten Befragten?</p><p><i>Die meisten Befragten …</i></p>${inp('a10.a')}
+       <p><b>b.</b> Wie vielen Befragten ist das Thema egal?</p><p>${inp('a10.b','class="inline" style="width:90px"')} <i>Befragten ist das Thema egal.</i></p></div>`;
+  return `<div class="card">${head(9,F()?'a9f':'a9',5)}${diagram()}
+    <div class="fill de" style="margin-top:14px">
+      In der Grafik geht es um das Thema ${f('thema','260px')}.<br>
+      Die Grafik stammt aus der ${f('quelle','260px')}.<br>
+      Sie ist aus dem Jahr ${f('jahr','100px')}.<br>
+      In der Grafik werden die Ergebnisse einer Umfrage zusammengefasst.<br>
+      Befragt wurden ${f('anzahl','90px')} Schülerinnen und Schüler im Alter von ${f('alter','120px')} Jahren.
+    </div></div>
+    <div class="card">${head(10,F()?'a10f':'a10',2)}${a10}</div>`;
+}
+function pA11(){
+  const body = F()
+    ? A11F_START.map((s,i)=>`<div style="margin:8px 0">${inp(`a11f.${i}`)}</div>`).join('')
+    : `<textarea data-k="a11" lang="de" spellcheck="false" placeholder="Ich finde Schuluniformen … Außerdem … Manchmal …" style="min-height:200px">${esc(S.a11)}</textarea>`;
+  return `<div class="card">${head(11,F()?'a11f':'a11',8)}<div class="de">${body}</div><p class="hint" style="text-align:right">4 P. + 4 P. (R)</p></div>`;
+}
+const PAGES=[pA1,pA2,pA3,pA4,pA56,pA78,pA910,pA11];
+
+/* =================== AUSWERTUNG =================== */
+const reW = (list) => new RegExp(`(?<![\\p{L}])(${list.join('|')})(?![\\p{L}])`, 'u');
+const NOMEN_KLEIN = reW(['schuluniform','schuluniformen','uniform','uniformen','schulkleidung','kleidung','schule','schulen','schüler','schülerin','schülerinnen','eltern','marke','marken','geld','pullover','pulli','hose','hosen','kosten','mode','logo','freunde','gemeinschaft','klamotten','lehrer','kinder','streit','vorteil','nachteil','meinung','farbe']);
+const TYPISCHE_FEHLER = reW(['garnicht','vieleicht','villeicht','vileicht','warscheinlich','wahrscheinlig','standart','nähmlich','nämmlich','ziehmlich','intressant','interresant','eigendlich','entgültig','agressiv','wiederrum','ausserdem','schuluneform','uniforn','anziehn','dan','nich','vill','bischen']);
+function rCheck(text){
+  const sents=text.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+  const gross = sents.every(s=>/^[„"]?\p{Lu}/u.test(s));
+  const satzz = sents.every(s=>/[.!?]["“]?$/.test(s));
+  const nomen = !NOMEN_KLEIN.test(text);
+  const fehler = !TYPISCHE_FEHLER.test(text.toLowerCase()) && !/,\s*das\s+(ich|man|es|wir|sie|er|alle|jeder|viele|kinder|schüler|eltern|niemand)(?![\p{L}])/iu.test(text);
+  return {gross, satzz, nomen, fehler, sents};
+}
+function noteOf(p){ return p>=69?1 : p>=59?2 : p>=48?3 : p>=36?4 : p>=19?5 : 6; }
+
+function auswerten(){
+  const items=[]; const add=(nr,titel,p,max,info='')=>items.push({nr,titel,p,max,info});
+  const lv=S.niveau;
+  // A1
+  if(lv==='F'){
+    let p=0; POOL.forEach(w=>{ if(S.a1f.kat[w]===KAT_OF(w)) p+=0.5; });
+    let r=0; const used=new Set();
+    S.a1f.nomen.forEach(v=>{ const x=(v||'').trim(); const tg=W1.nomen.find(n=>n.toLowerCase()===x.toLowerCase()); if(tg && !used.has(tg)){ used.add(tg); if(x===tg) r+=1.5; } });
+    add('1','Wortarten zuordnen',p,15,'Lösung: Nomen: '+W1.nomen.join(', ')+' | Adjektive: '+W1.adjektive.join(', ')+' | Verben: '+W1.verben.join(', '));
+    add('1b','Nomen richtig geschrieben (R)',r,15);
+  } else {
+    let p=0,r=0; const used=new Set();
+    [['nomen',W1.nomen],['adjektive',W1.adjektive],['verben',W1.verben]].forEach(([col,list])=>{
+      S.a1[col].forEach(v=>{ const x=(v||'').trim(); if(!x) return; const tg=list.find(w=>w.toLowerCase()===x.toLowerCase());
+        if(tg && !used.has(tg)){ used.add(tg); p+=0.5; if(x===tg) r+=0.5; } });
+    });
+    add('1','Wortarten zuordnen',p,15,'Lösung: Nomen: '+W1.nomen.join(', ')+' | Adjektive: '+W1.adjektive.join(', ')+' | Verben: '+W1.verben.join(', '));
+    add('1 (R)','Rechtschreibung',r,15);
+  }
+  // A2
+  let pa=0,pb=0;
+  PREPS.forEach((pr,i)=>{
+    if(pr.f.includes(nz(S.a2.prep[i]))) pa+=1;
+    const s=(S.a2.satz[i]||'').trim(), toks=words(s);
+    const ok = toks.length>=4 && /^\p{Lu}/u.test(s) && /[.!?]$/.test(s) && toks.some(tk=>pr.f.includes(clean(tk).toLowerCase()));
+    if(ok) pb+=0.5;
+    const u=(S.a2.unter[i]||'').toLowerCase();
+    if(u && pr.f.includes(u) && toks.some(tk=>clean(tk).toLowerCase()===u)) pb+=0.5;
+  });
+  add('2a','Präpositionen erkennen',pa,7,'Lösung: '+PREPS.map(p=>p.k).join(', '));
+  add('2b','Sätze mit unterstrichener Präposition',pb,7);
+  // A3
+  add('3','Vermutung zum Text', (words(S.a3).length>=3 && /(uniform|kleid|anzieh|angezogen|gleich|schule|pulli|klamott|mode|anzug)/i.test(S.a3))?1:0, 1);
+  // A4
+  const st=lv==='F'?S.a4f:S.a4; let p4=0;
+  ['a','b','c','d'].forEach(l=>{ if(st[l]!=null && solSid(lv,l).includes(st[l])) p4+=1; });
+  add('4','Informationen im Text finden',p4,4);
+  // A5
+  add('5','Worterklärung', (/(t-?shirt|pullover|pulli|jacke)/i.test(S.a5) && /(farbe|logo)/i.test(S.a5))?1:0, 1, 'Lösung: T-Shirts, Pullover oder Jacken in der gleichen Farbe mit dem Logo der Schule');
+  // A6
+  const a6a = lv==='F'?S.a6f.a:S.a6.a, a6b = lv==='F'?S.a6f.b:S.a6.b;
+  let p6=0;
+  if(words(a6a).length>=3 && /(marke|teuer|geld|gleich|einheitlich|kosten|reich|arm)/i.test(a6a)) p6++;
+  if(words(a6b).length>=3 && /(zeigen|wer sie sind|persönlich|individu|selbst|eigen|kosten|teuer|geld|bestell|freiheit|aussuchen|stil|langweilig)/i.test(a6b)) p6++;
+  add('6','Fragen zum Text',p6,2);
+  // A7
+  let p7=0; TEXT[lv].sect.forEach(([a,b],i)=>{ if(parseInt(S.a7[2*i])===a && parseInt(S.a7[2*i+1])===b) p7++; });
+  add('7','Abschnitte einteilen',p7,4,'Lösung: '+TEXT[lv].sect.map(([a,b])=>a+'–'+b).join(', '));
+  // A8
+  const KW=[/(land|länder|deutschland|pflicht|ausland|welt|diskuss|einleitung|überall|international|großbritannien)/i,
+            /(schulkleidung|logo|was ist|bedeutung|erklärung|definition|farbe|kleidungsstück|beispiel)/i,
+            /(vorteil|pro\b|dafür|gemeinschaft|befürwort|argumente? für|gründe für|marke|streit|positiv|gut an)/i,
+            /(nachteil|contra|kontra|dagegen|kritik|gegen|kosten|entscheid|negativ|schlecht an)/i];
+  const a8=lv==='F'?S.a8f:S.a8; let p8=0;
+  a8.forEach((h,i)=>{ if(words(h).length>=1 && KW[i].test(h) && !(i===2 && /nachteil/i.test(h))) p8++; });
+  add('8','Überschriften finden',p8,4);
+  // A9
+  let p9=0;
+  if(/(uniform|schulkleidung)/i.test(S.a9.thema)) p9++;
+  if(/(pausenhof|schülerzeitung|schuelerzeitung)/i.test(S.a9.quelle)) p9++;
+  if((S.a9.jahr||'').replace(/\D/g,'')==='2025') p9++;
+  if((S.a9.anzahl||'').replace(/\D/g,'')==='500') p9++;
+  if(/12/.test(S.a9.alter) && /14/.test(S.a9.alter)) p9++;
+  add('9','Angaben zum Diagramm',p9,5,'Lösung: Schuluniform, Schülerzeitung „Pausenhof“, 2025, 500, 12 bis 14');
+  // A10
+  const a10a=lv==='F'?S.a10f.a:S.a10.a, a10b=lv==='F'?S.a10f.b:S.a10.b;
+  let p10=0;
+  if(/(eher nein|eher dagegen|eher nicht)/i.test(a10a) || (/(nein|dagegen)/i.test(a10a) && !/(ja|egal)/i.test(a10a))) p10++;
+  if((a10b||'').replace(/\D/g,'')==='40') p10++;
+  add('10','Fragen zum Diagramm',p10,2,'Lösung: a) „Eher nein“ (135)  b) 40');
+  // A11
+  let txt, inhalt=0;
+  if(lv==='F'){
+    txt=S.a11f.map(s=>(s||'').trim()).filter(Boolean).join(' ');
+    S.a11f.forEach((s,i)=>{ if(words(s).length >= words(A11F_START[i]).length+2) inhalt++; });
+  } else {
+    txt=(S.a11||'').trim();
+    inhalt=Math.min(4, rCheck(txt).sents.filter(s=>words(s).length>=4).length);
+  }
+  add('11','Meinung: Inhalt (Sätze)',inhalt,4);
+  let r11=0;
+  if(words(txt).length>=(lv==='F'?16:20)){ const c=rCheck(txt); r11=(c.gross?1:0)+(c.satzz?1:0)+(c.nomen?1:0)+(c.fehler?1:0); }
+  add('11 (R)','Meinung: Rechtschreibung',r11,4,'Satzanfänge groß · Satzzeichen · Nomen groß · keine typischen Fehler');
+  const total=items.reduce((s,i)=>s+i.p,0);
+  return {items,total,note:noteOf(total),niveau:lv};
+}
+
+/* =================== SUPABASE =================== */
+function sbHeaders(){
+  const k=CONFIG.SUPABASE_ANON_KEY; const h={apikey:k,'Content-Type':'application/json'};
+  if(k.startsWith('eyJ')) h.Authorization='Bearer '+k;
+  return h;
+}
+const sbOn = () => !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+async function senden(){
+  if(!sbOn()) return false;
+  const r=S.result;
+  const antworten={}; Object.keys(S).filter(k=>/^a\d/.test(k)).forEach(k=>antworten[k]=S[k]);
+  const body={name:S.name.trim().slice(0,40), punkte:r.total, max_punkte:MAX, note:r.note, niveau:r.niveau, sprache:S.lang,
+    punkte_details:r.items.map(i=>({aufgabe:i.nr,titel:i.titel,punkte:i.p,max:i.max})), antworten,
+    dauer_sekunden:Math.round(((S.end||Date.now())-(S.start||Date.now()))/1000)};
+  try{
+    const res=await fetch(`${CONFIG.SUPABASE_URL.replace(/\/$/,'')}/rest/v1/${CONFIG.TABELLE}`,{method:'POST',headers:{...sbHeaders(),Prefer:'return=minimal'},body:JSON.stringify(body)});
+    if(!res.ok) throw new Error(res.status+' '+await res.text());
+    S.sent=true; save(); return true;
+  }catch(e){ console.error(e); return false; }
+}
+async function rangliste(){
+  const box=document.getElementById('rl'); if(!box) return;
+  if(!sbOn()){ box.innerHTML=`<p class="hint" ${dirAttr()}>${esc(t('noDb'))}</p>`; return; }
+  box.innerHTML=`<p class="hint" ${dirAttr()}>${esc(t('loading'))}</p>`;
+  try{
+    const res=await fetch(`${CONFIG.SUPABASE_URL.replace(/\/$/,'')}/rest/v1/${CONFIG.VIEW}?select=platz,name,punkte,note,niveau,dauer_sekunden&order=punkte.desc,dauer_sekunden.asc&limit=50`,{headers:sbHeaders()});
+    if(!res.ok) throw new Error(res.status);
+    const rows=await res.json();
+    const me=nz(S.name);
+    box.innerHTML=`<table class="res"><tr><th>${esc(t('rank'))}</th><th>Name</th><th class="r">${esc(t('points'))}</th><th class="r">${esc(t('grade'))}</th><th class="r">⏱</th></tr>${rows.map(r=>`<tr class="${nz(r.name)===me?'me':''}"><td>${r.platz}.</td><td>${esc(r.name)}${r.niveau==='F'?' <span class="badge" title="Förderniveau">F</span>':''}</td><td class="r">${r.punkte} / ${MAX}</td><td class="r">${r.note??''}</td><td class="r">${r.dauer_sekunden!=null?Math.floor(r.dauer_sekunden/60)+' min':''}</td></tr>`).join('')}</table>`;
+  }catch(e){ box.innerHTML=`<p class="err">${esc(t('sendErr'))} (${esc(e.message)})</p>`; }
+}
+
+/* =================== RENDERN =================== */
+const $app=document.getElementById('app'), $head=document.getElementById('head'), $nav=document.getElementById('nav'), $navin=document.getElementById('navin'), $prog=document.getElementById('prog');
+
+function renderHead(){
+  document.title = I18N.de.appTitle;
+  const running = S.start && !S.submitted;
+  $head.innerHTML = `<h1>${esc(I18N.de.appTitle)}</h1>
+    ${S.name?`<span class="who">${esc(S.name)}</span>`:''}
+    ${S.niveau==='F'?'<span class="badge">Förderniveau</span>':''}
+    ${!S.submitted?`<select id="langSel" aria-label="Sprache">${LANGS.map(([c,n])=>`<option value="${c}" ${S.lang===c?'selected':''}>${n}</option>`).join('')}</select>`:''}
+    ${running?`<button class="btn ghost small" data-act="foerder">${S.niveau==='F'?'Regulär':'vereinfachen'}</button>`:''}`;
+}
+function render(){
+  renderHead();
+  if(S.submitted) return renderResult();
+  if(!S.start) return renderStart();
+  const p=S.page;
+  $app.innerHTML = PAGES[p]();
+  $nav.hidden=false;
+  $navin.innerHTML = `<button class="btn ghost" data-act="prev" ${p===0?'disabled':''}>${S.lang==='ar'?'→':'←'} ${esc(t('prev'))}</button>
+    <span class="pg">${esc(t('page'))} ${p+1} / ${PAGES.length} · <span ${dirAttr()}>${esc(t('autosave'))}</span></span>
+    ${p<PAGES.length-1?`<button class="btn" data-act="next">${esc(t('next'))} ${S.lang==='ar'?'←':'→'}</button>`:`<button class="btn warn" data-act="submit">${esc(t('submit'))}</button>`}`;
+  $prog.style.width = ((p+1)/PAGES.length*100)+'%';
+  if(p===0 && !F()) updatePool();
+}
+function renderStart(){
+  $nav.hidden=true; $prog.style.width='0';
+  $app.innerHTML = `<div class="card start">
+    <h2 style="margin-top:0">${esc(I18N.de.appTitle)}</h2>
+    <p class="lbl" ${dirAttr()}>${esc(t('chooseLang'))}</p>
+    <div class="langs">${LANGS.map(([c,n])=>`<button data-act="lang" data-v="${c}" class="${S.lang===c?'on':''}" ${c==='ar'?'dir="rtl"':''}>${n}</button>`).join('')}</div>
+    ${t('langNote')?`<p class="hint" ${dirAttr()}>${esc(t('langNote'))}</p>`:''}
+    <label class="lbl" for="nm" ${dirAttr()}>${esc(t('nameLabel'))}</label>
+    <input type="text" id="nm" data-k="name" value="${esc(S.name)}" maxlength="40" autocomplete="off" style="margin:6px 0 4px">
+    <p class="err" id="nmErr"></p>
+    <button class="btn" data-act="begin" style="width:100%;padding:12px">${esc(t('start'))}</button>
+  </div>`;
+}
+function renderResult(){
+  $nav.hidden=true; $prog.style.width='100%';
+  const r=S.result;
+  $app.innerHTML = `<div class="card">
+    <h2 style="margin-top:0" ${dirAttr()}>${esc(t('result'))}: ${esc(S.name)} ${r.niveau==='F'?'<span class="badge">Förderniveau</span>':''}</h2>
+    <div class="row" style="gap:24px"><div><span class="big">${r.total}</span> <span class="hint">/ ${MAX} ${esc(t('points'))}</span></div><div class="row"><span class="lbl">${esc(t('grade'))}:</span><span class="note">${r.note}</span></div></div>
+    <table class="res de" style="margin-top:10px"><tr><th>Nr.</th><th>${esc(I18N.de.task)}</th><th class="r">${esc(I18N.de.points)}</th></tr>
+      ${r.items.map(i=>`<tr><td>${i.nr}</td><td>${esc(i.titel)}${CONFIG.LOESUNGEN_ZEIGEN&&i.info?`<br><span class="hint">${esc(i.info)}</span>`:''}</td><td class="r">${i.p} / ${i.max}</td></tr>`).join('')}
+      <tr><th></th><th>${esc(I18N.de.total)}</th><th class="r">${r.total} / ${MAX}</th></tr></table>
+    <p class="hint">Notenschlüssel: 1 = 75–69 · 2 = 68–59 · 3 = 58–48 · 4 = 47–36 · 5 = 35–19 · 6 = 18–0 Punkte</p>
+    <p id="sendState" ${dirAttr()}></p>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0" ${dirAttr()}>${esc(t('ranking'))}</h2><button class="btn ghost small" data-act="reload">${esc(t('refresh'))}</button></div><div id="rl" style="margin-top:10px"></div></div>`;
+  const ss=document.getElementById('sendState');
+  const after=()=>rangliste();
+  if(!sbOn()){ ss.innerHTML=''; after(); return; }
+  if(S.sent){ ss.innerHTML=`✅ ${esc(t('sent'))}`; after(); return; }
+  ss.textContent='…';
+  senden().then(ok=>{ ss.innerHTML = ok ? `✅ ${esc(t('sent'))}` : `<span class="err">${esc(t('sendErr'))}</span> <button class="btn small" data-act="resend">${esc(t('retry'))}</button>`; after(); });
+}
+
+/* =================== MODALE =================== */
+const $modal=document.getElementById('modal');
+function closeModal(){ $modal.innerHTML=''; }
+function confirmModal(text, okText, onOk){
+  $modal.innerHTML=`<div class="modal"><div class="box"><p ${dirAttr()} style="font-size:18px">${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">${esc(t('cancel'))}</button><button class="btn warn" id="mOk">${esc(okText)}</button></div></div></div>`;
+  document.getElementById('mNo').onclick=closeModal;
+  document.getElementById('mOk').onclick=()=>{ closeModal(); onOk(); };
+}
+function codeModal(){
+  const toF = S.niveau!=='F';
+  $modal.innerHTML=`<div class="modal"><div class="box">
+    <h3 style="margin-top:0">${toF?'Förderniveau einschalten':'Zurück zum regulären Niveau'}</h3>
+    <p class="hint">Nur für die Lehrkraft: Bitte Code eingeben.</p>
+    <input type="password" id="mCode" autocomplete="off">
+    <p class="err" id="mErr"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Abbrechen</button><button class="btn" id="mOk">OK</button></div></div></div>`;
+  const inpEl=document.getElementById('mCode'); inpEl.focus();
+  const go=()=>{
+    if(hash(inpEl.value.trim().toLowerCase())!==CODE_HASH){ document.getElementById('mErr').textContent='Falscher Code.'; inpEl.select(); return; }
+    S.niveau = toF?'F':'R'; save(); closeModal(); render();
+  };
+  document.getElementById('mOk').onclick=go;
+  inpEl.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); if(e.key==='Escape') closeModal(); });
+  document.getElementById('mNo').onclick=closeModal;
+}
+
+/* =================== EREIGNISSE =================== */
+document.addEventListener('input', e=>{
+  const k=e.target.dataset && e.target.dataset.k; if(!k) return;
+  setPath(k, e.target.value); save();
+  if(k.startsWith('a1.')) updatePool();
+  if(k.startsWith('a2.satz.')) updateChips(+k.split('.')[2]);
+});
+document.addEventListener('change', e=>{
+  if(e.target.id==='langSel'){ S.lang=e.target.value; save(); render(); }
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.dataset.act;
+  if(a==='lang'){ S.lang=b.dataset.v; save(); render(); }
+  else if(a==='begin'){ if(!S.name.trim()){ document.getElementById('nmErr').textContent=t('needName'); return; } S.name=S.name.trim(); S.start=Date.now(); S.page=0; save(); render(); window.scrollTo(0,0); }
+  else if(a==='next'){ S.page=Math.min(PAGES.length-1,S.page+1); save(); render(); window.scrollTo(0,0); }
+  else if(a==='prev'){ S.page=Math.max(0,S.page-1); save(); render(); window.scrollTo(0,0); }
+  else if(a==='submit'){ confirmModal(t('confirmSubmit'), t('yes'), ()=>{ S.end=Date.now(); S.result=auswerten(); S.submitted=true; save(); render(); window.scrollTo(0,0); }); }
+  else if(a==='foerder'){ codeModal(); }
+  else if(a==='kat'){ S.a1f.kat[b.dataset.w]=b.dataset.v; save(); b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); }
+  else if(a==='unter'){ const i=+b.dataset.i; S.a2.unter[i] = S.a2.unter[i]===b.dataset.w ? '' : b.dataset.w; save(); updateChips(i); }
+  else if(a==='showtext'){ S.a3shown=true; save(); render(); }
+  else if(a==='a4cur'){ const st=F()?S.a4f:S.a4; st.cur=b.dataset.v; save(); render(); }
+  else if(a==='sent'){
+    const st=F()?S.a4f:S.a4, sid=+b.dataset.s;
+    st[st.cur] = st[st.cur]===sid ? null : sid;
+    const next=['a','b','c','d'].find(l=>st[l]==null); if(st[st.cur]!=null && next) st.cur=next;
+    save(); render();
+  }
+  else if(a==='resend'){ renderResult(); }
+  else if(a==='reload'){ rangliste(); }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.id==='nm') document.querySelector('[data-act="begin"]').click(); });
+
+render();
+</script>
+</body>
+</html>
